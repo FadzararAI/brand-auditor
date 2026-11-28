@@ -1,86 +1,29 @@
-# Sitemap — brand-auditor website
+# Site information architecture
 
-**Phase 1** = guest → XLSX  
-**Phase 2** = account + PDF stubs  
-**Visual polish (color):** page `UI Design` + [DESIGN.md](../../DESIGN.md)  
-**Structure (greyscale wireframes):** page `Wireframes Complete` ← use this for IA review
+Marketing nav (Phase 1): **Home · Our Products · About Us · Contact · Cart**
 
-FigCraft file: [brand-auditor-wireframes.figcraft](./brand-auditor-wireframes.figcraft) (port **7979**)
+FigCraft: page **Wireframes** only — see [FIGCRAFT.md](./FIGCRAFT.md).  
+File: [brand-auditor-wireframes.figcraft](./brand-auditor-wireframes.figcraft)
 
-**Wireframe references used**
+## Sitemap docs
 
-- [Social Audit Pro](https://socialauditpro.com/brands) / [Pulzari](https://pulzari-audit-demo.vercel.app/) — product what’s-included, deliverable preview  
-- [Stripe checkout guidance](https://stripe.com/resources/more/checkout-flow-design-strategies-that-can-help-boost-conversion-and-customer-retention) — focused checkout chrome  
-- SaaS multi-SKU cart (New Relic-style catalogue + cart) — add multiple platform products  
+| Page | Doc |
+|------|-----|
+| Home | [sitemaps/HOME.md](./sitemaps/HOME.md) |
+| About Us | [sitemaps/ABOUT_US.md](./sitemaps/ABOUT_US.md) |
+| Contact | [sitemaps/CONTACT.md](./sitemaps/CONTACT.md) |
+| Our Products | [sitemaps/OUR_PRODUCTS.md](./sitemaps/OUR_PRODUCTS.md) |
 
-Rebuild greyscale wireframes: `powershell -File scripts/figcraft_wireframes.ps1`
+## Research & copy
 
----
+- [UX_RESEARCH.md](./UX_RESEARCH.md) — UX laws + references + FigCraft lessons  
+- [../brand/COPY.md](../brand/COPY.md) — Brand Writer copy (EN + ID)
 
-## 1. Tree
+## FigCraft frames on Wireframes
 
-```text
-/                       Front page
-/products               Products catalogue (platform SKUs)
-/products/:platform     Product detail + Add to cart
-/cart                   Cart (also empty state)
-/checkout               Guest checkout (email + pay)
-/checkout/success       Payment success
-/audit/links            Enter brand Profile URLs
-/audit/progress         Audit in progress
-/audit/results          Results — Download XLSX
-/how-it-works           How it works
-/faq                    FAQ
-/support                Support
+Existing kit: `Phone · List`, `Desktop · Home`  
+Added: `Sitemap · Home`, `Sitemap · About Us`, `Sitemap · Contact`, `Sitemap · Our Products`, `Sitemap · Site overview`
 
-Phase 2:
-/login  /register  /account/orders
-```
+## Purchase path (linked from Products)
 
----
-
-## 2. Navigation map
-
-```mermaid
-flowchart TD
-  FrontPage --> Products
-  Products --> ProductDetail
-  ProductDetail -->|Add_to_cart| Cart
-  Products -->|Add_to_cart| Cart
-  Cart --> GuestCheckout
-  CartEmpty --> Products
-  GuestCheckout --> PaymentSuccess
-  PaymentSuccess --> EnterLinks
-  EnterLinks --> AuditProgress
-  AuditProgress --> Results
-  FrontPage --> HowItWorks
-  FrontPage --> FAQ
-  FrontPage --> Support
-  Results -->|Phase2| PdfStub[PDF_later]
-  FrontPage -.-> Login
-  Login -.-> AccountOrders
-```
-
----
-
-## 3. Wireframes Complete frames
-
-| # | Frame | Notes |
-|---|-------|--------|
-| 00 | Sitemap | Full IA + refs |
-| 01 | Front page | Hero, what’s included, sample XLSX, platforms, footer |
-| 02 | Products catalogue | 6 platform SKUs, Add to cart + Details |
-| 03 | Product detail | Includes list + buy box |
-| 04 | Cart | Line items, qty/remove, summary |
-| 05 | Cart empty | Empty state |
-| 06 | Guest checkout | Focused nav, email, payment placeholder |
-| 07 | Payment success | Next → links |
-| 08 | Enter brand links | Dynamic fields |
-| 09 | Audit progress | Per-platform status |
-| 10 | Results | XLSX download + PDF stub |
-| 11 | How it works | 5 steps |
-| 12 | FAQ | Accordion-style blocks |
-| 13 | Support | Form |
-| 14–16 | Login / Register / Orders | Phase 2 stubs |
-
-Greyscale only (`#222` / `#666` / `#CCC` / `#EEE` / `#FFF`). Colored marketing UI stays on page **UI Design**.
+Cart → Guest checkout → Payment success → Enter links → Progress → Results (XLSX)
