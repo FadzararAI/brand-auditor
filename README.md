@@ -9,13 +9,13 @@ Private product layer on top of the social scrapers:
 
 Website for customers to buy per-platform brand audits, submit Profile URLs after guest checkout, and download an XLSX (Profile / Posts / Comments) for later strategy/PDF work.
 
-## Stage-1 documentation
+## Stage-1 documentation & design
 
-Start here: **[docs/README.md](docs/README.md)**
+Start here: **[docs/README.md](docs/README.md)** · visual tokens: **[DESIGN.md](DESIGN.md)**
 
 - Strategist: metrics justification + requirements handoff  
 - Developer: user/system flows + sitemap  
-- FigCraft wireframes: control port **7979** (see [docs/ia/SITEMAP.md](docs/ia/SITEMAP.md))
+- FigCraft UI (minimal modern + color system): port **7979**, file [docs/ia/brand-auditor-wireframes.figcraft](docs/ia/brand-auditor-wireframes.figcraft)
 
 ## Setup (scaffold CLI)
 

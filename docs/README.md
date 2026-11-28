@@ -11,6 +11,8 @@ Planning and IA only. No payment, worker, or XLSX code in this stage.
 | [flows/USER_FLOW.md](./flows/USER_FLOW.md) | Developer | Customer journey + sequence |
 | [flows/SYSTEM_FLOW.md](./flows/SYSTEM_FLOW.md) | Developer | Order → scrape → XLSX sequence |
 | [ia/SITEMAP.md](./ia/SITEMAP.md) | Developer | Website sitemap + FigCraft frame list |
+| [../DESIGN.md](../DESIGN.md) | Design | Color, type, layout tokens |
+| [../PRODUCT.md](../PRODUCT.md) | Product | Jobs, constraints, assumptions |
 
 ## Decisions (Phase 1)
 
