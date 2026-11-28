@@ -7,25 +7,26 @@ Private product layer on top of the social scrapers:
 
 ## Intent
 
-Audit a brand’s public social presence: profiles, recent posts, engagement, comments, and (later) follower snapshots over time.
+Website for customers to buy per-platform brand audits, submit Profile URLs after guest checkout, and download an XLSX (Profile / Posts / Comments) for later strategy/PDF work.
 
-## Setup
+## Stage-1 documentation
+
+Start here: **[docs/README.md](docs/README.md)**
+
+- Strategist: metrics justification + requirements handoff  
+- Developer: user/system flows + sitemap  
+- FigCraft wireframes: control port **7979** (see [docs/ia/SITEMAP.md](docs/ia/SITEMAP.md))
+
+## Setup (scaffold CLI)
 
 ```bash
 python -m venv .venv
-# Windows
 .\.venv\Scripts\activate
 pip install -e .
-```
-
-Local editable scrapers (recommended while iterating):
-
-```bash
+# local scrapers while iterating:
 pip install -e ../socmeta -e ../socfeed
-# optional TikTok Discovery
-pip install -e "../socfeed[search]" && playwright install chromium
 ```
 
 ## Status
 
-Scaffold only. Scrapers live in socmeta / socfeed; this repo will own brand workflows, storage, and reporting.
+Stage-1: documentation + IA. Scrapers remain in socmeta / socfeed; this repo will own brand workflows, storage, and reporting next.
