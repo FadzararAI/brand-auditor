@@ -15,7 +15,9 @@ Start here: **[docs/README.md](docs/README.md)** · visual tokens: **[DESIGN.md]
 
 - Strategist: metrics justification + requirements handoff  
 - Developer: user/system flows + sitemap  
-- FigCraft UI (minimal modern + color system): port **7979**, file [docs/ia/brand-auditor-wireframes.figcraft](docs/ia/brand-auditor-wireframes.figcraft)
+- FigCraft: port **7979**, [docs/ia/brand-auditor-wireframes.figcraft](docs/ia/brand-auditor-wireframes.figcraft)  
+  - page **Wireframes Complete** = greyscale IA (front page, products, cart, checkout, …)  
+  - page **UI Design** = colored mockups ([DESIGN.md](DESIGN.md))
 
 ## Setup (scaffold CLI)
 

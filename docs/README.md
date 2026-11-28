@@ -10,7 +10,7 @@ Planning and IA only. No payment, worker, or XLSX code in this stage.
 | [requirements/REQUIREMENTS.md](./requirements/REQUIREMENTS.md) | Digital Strategist → Developer | Scrape + XLSX + derived metrics contract |
 | [flows/USER_FLOW.md](./flows/USER_FLOW.md) | Developer | Customer journey + sequence |
 | [flows/SYSTEM_FLOW.md](./flows/SYSTEM_FLOW.md) | Developer | Order → scrape → XLSX sequence |
-| [ia/SITEMAP.md](./ia/SITEMAP.md) | Developer | Website sitemap + FigCraft frame list |
+| [ia/SITEMAP.md](./ia/SITEMAP.md) | Developer | Sitemap + complete greyscale wireframe index |
 | [../DESIGN.md](../DESIGN.md) | Design | Color, type, layout tokens |
 | [../PRODUCT.md](../PRODUCT.md) | Product | Jobs, constraints, assumptions |
 

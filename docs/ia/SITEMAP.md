@@ -1,21 +1,30 @@
 # Sitemap — brand-auditor website
 
-**Phase 1** = solid path (guest → XLSX)  
-**Phase 2** = stubs (account + PDF)  
-**Visual system:** [DESIGN.md](../../DESIGN.md)
+**Phase 1** = guest → XLSX  
+**Phase 2** = account + PDF stubs  
+**Visual polish (color):** page `UI Design` + [DESIGN.md](../../DESIGN.md)  
+**Structure (greyscale wireframes):** page `Wireframes Complete` ← use this for IA review
 
-FigCraft: [brand-auditor-wireframes.figcraft](./brand-auditor-wireframes.figcraft) (control port **7979**).  
-Page **UI Design** holds polished screens + color system. Older greyscale frames remain on **Brand Auditor IA**.
+FigCraft file: [brand-auditor-wireframes.figcraft](./brand-auditor-wireframes.figcraft) (port **7979**)
+
+**Wireframe references used**
+
+- [Social Audit Pro](https://socialauditpro.com/brands) / [Pulzari](https://pulzari-audit-demo.vercel.app/) — product what’s-included, deliverable preview  
+- [Stripe checkout guidance](https://stripe.com/resources/more/checkout-flow-design-strategies-that-can-help-boost-conversion-and-customer-retention) — focused checkout chrome  
+- SaaS multi-SKU cart (New Relic-style catalogue + cart) — add multiple platform products  
+
+Rebuild greyscale wireframes: `powershell -File scripts/figcraft_wireframes.ps1`
 
 ---
 
 ## 1. Tree
 
 ```text
-/                       Landing
-/packages               Packages / pricing
-/cart                   Cart
-/checkout               Guest checkout
+/                       Front page
+/products               Products catalogue (platform SKUs)
+/products/:platform     Product detail + Add to cart
+/cart                   Cart (also empty state)
+/checkout               Guest checkout (email + pay)
 /checkout/success       Payment success
 /audit/links            Enter brand Profile URLs
 /audit/progress         Audit in progress
@@ -25,9 +34,7 @@ Page **UI Design** holds polished screens + color system. Older greyscale frames
 /support                Support
 
 Phase 2:
-/login                  Login
-/register               Register
-/account/orders         Orders / account
+/login  /register  /account/orders
 ```
 
 ---
@@ -36,43 +43,44 @@ Phase 2:
 
 ```mermaid
 flowchart TD
-  Landing --> Packages
-  Landing --> HowItWorks
-  Landing --> FAQ
-  Landing --> Support
-  Packages --> Cart
+  FrontPage --> Products
+  Products --> ProductDetail
+  ProductDetail -->|Add_to_cart| Cart
+  Products -->|Add_to_cart| Cart
   Cart --> GuestCheckout
+  CartEmpty --> Products
   GuestCheckout --> PaymentSuccess
   PaymentSuccess --> EnterLinks
   EnterLinks --> AuditProgress
   AuditProgress --> Results
-  Results -->|Phase2| PdfStub[PDF_report_later]
-  Landing -.-> Login
-  Landing -.-> Register
+  FrontPage --> HowItWorks
+  FrontPage --> FAQ
+  FrontPage --> Support
+  Results -->|Phase2| PdfStub[PDF_later]
+  FrontPage -.-> Login
   Login -.-> AccountOrders
-  Register -.-> AccountOrders
 ```
 
 ---
 
-## 3. FigCraft frames (UI Design page)
+## 3. Wireframes Complete frames
 
-| # | Frame | Phase |
-|---|-------|-------|
-| 00 | Color system | — |
-| 01 | Landing | 1 |
-| 02 | Packages | 1 |
-| 03 | Cart | 1 |
-| 04 | Guest checkout | 1 |
-| 05 | Payment success | 1 |
-| 06 | Enter brand links | 1 |
-| 07 | Audit progress | 1 |
-| 08 | Results | 1 |
-| 09 | How it works | 1 |
-| 10 | FAQ | 1 |
-| 11 | Support | 1 |
-| 12 | Login | 2 |
-| 13 | Register | 2 |
-| 14 | Account orders | 2 |
+| # | Frame | Notes |
+|---|-------|--------|
+| 00 | Sitemap | Full IA + refs |
+| 01 | Front page | Hero, what’s included, sample XLSX, platforms, footer |
+| 02 | Products catalogue | 6 platform SKUs, Add to cart + Details |
+| 03 | Product detail | Includes list + buy box |
+| 04 | Cart | Line items, qty/remove, summary |
+| 05 | Cart empty | Empty state |
+| 06 | Guest checkout | Focused nav, email, payment placeholder |
+| 07 | Payment success | Next → links |
+| 08 | Enter brand links | Dynamic fields |
+| 09 | Audit progress | Per-platform status |
+| 10 | Results | XLSX download + PDF stub |
+| 11 | How it works | 5 steps |
+| 12 | FAQ | Accordion-style blocks |
+| 13 | Support | Form |
+| 14–16 | Login / Register / Orders | Phase 2 stubs |
 
-Desktop **1280×900**. Rebuild: `powershell -File scripts/figcraft_ui_design.ps1` with FigCraft `--control 7979`.
+Greyscale only (`#222` / `#666` / `#CCC` / `#EEE` / `#FFF`). Colored marketing UI stays on page **UI Design**.
