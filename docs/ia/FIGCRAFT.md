@@ -21,4 +21,5 @@ figcraft --control 7979
 figcraft-cli mcp --attach 7979
 ```
 
-Scripts that touch Wireframes page: `scripts/figcraft_sitemaps.ps1`
+Page wireframes script: `scripts/figcraft_page_wireframes.ps1`  
+(Sitemaps are markdown only — do not put sitemap boards on the canvas.)

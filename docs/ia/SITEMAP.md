@@ -19,10 +19,17 @@ File: [brand-auditor-wireframes.figcraft](./brand-auditor-wireframes.figcraft)
 - [UX_RESEARCH.md](./UX_RESEARCH.md) — UX laws + references + FigCraft lessons  
 - [../brand/COPY.md](../brand/COPY.md) — Brand Writer copy (EN + ID)
 
-## FigCraft frames on Wireframes
+## FigCraft — page wireframes (Wireframes page)
 
-Existing kit: `Phone · List`, `Desktop · Home`  
-Added: `Sitemap · Home`, `Sitemap · About Us`, `Sitemap · Contact`, `Sitemap · Our Products`, `Sitemap · Site overview`
+| Frame | Route |
+|-------|--------|
+| `Desktop · Home page` | `/` |
+| `Desktop · About Us` | `/about` |
+| `Desktop · Contact` | `/contact` |
+| `Desktop · Our Products` | `/products` |
+
+Kit leftovers: `Phone · List`, `Desktop · Home` (template samples).  
+Sitemaps stay in markdown under `sitemaps/` only — not as FigCraft boards.
 
 ## Purchase path (linked from Products)
 
