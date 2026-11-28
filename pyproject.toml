@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "brand-auditor"
+version = "0.0.1"
+description = "Brand auditor built on socmeta and socfeed."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "FadzararAI" }]
+dependencies = [
+    "socmeta @ git+https://github.com/FadzararAI/socmeta.git",
+    "socfeed @ git+https://github.com/FadzararAI/socfeed.git",
+]
+
+[project.optional-dependencies]
+search = [
+    "socfeed[search] @ git+https://github.com/FadzararAI/socfeed.git",
+]
+
+[project.scripts]
+brand-auditor = "brand_auditor.cli:main"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brand_auditor"]
