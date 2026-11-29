@@ -12,7 +12,7 @@ Planning and IA only. Payment, audit workers, and report generation are implemen
 | [flows/SYSTEM_FLOW.md](./flows/SYSTEM_FLOW.md) | Developer | Order → Midtrans → data collection → audit → email |
 | [architecture/ARCHITECTURE.md](./architecture/ARCHITECTURE.md) | Developer | Full architecture diagrams (context → deploy) |
 | [architecture/ERD.md](./architecture/ERD.md) | Developer | Phase 1 data model |
-| [architecture/SEQUENCE.md](./architecture/SEQUENCE.md) | Developer | Backend sequences |
+| [architecture/SEQUENCE.md](./architecture/SEQUENCE.md) | Developer | Backend flows (GitHub-friendly flowcharts) |
 | [adr/0001-phase1-backend-stack.md](./adr/0001-phase1-backend-stack.md) | Developer | FastAPI + SQLite + local disk + Resend |
 | [../GLOSSARY.md](../GLOSSARY.md) | Shared | Domain terms |
 | [ia/SITEMAP.md](./ia/SITEMAP.md) | UI/UX | IA index + FigCraft Wireframes page |

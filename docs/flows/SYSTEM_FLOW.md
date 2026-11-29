@@ -20,41 +20,25 @@
 
 ---
 
-## 2. Sequence — order to audit report
+## 2. Flow — order to audit report
 
 ```mermaid
-sequenceDiagram
-  participant Web as Website
-  participant Pay as PaymentProvider
-  participant API as BrandAuditorAPI
-  participant Jobs as Audit worker
-  participant Feed as socfeed
-  participant Meta as socmeta
-  participant Store as ArtifactStore
-  participant Mail as Email
-
-  Web->>API: Pre-pay check Profile URLs (public / reachable)
-  API-->>Web: OK or block (private/unreachable)
-  Web->>Pay: Create Midtrans Snap session
-  Pay-->>API: Webhook payment paid
-  API->>API: Persist Order status paid (URLs already on order)
-  API->>Mail: Send order receipt email
-  API->>Jobs: Enqueue AuditJob per platform line item
-  loop each platform
-    Jobs->>Feed: profile_posts limit 20
-    Feed-->>Jobs: Profile plus post URLs
-    loop each post
-      Jobs->>Meta: extract post metrics
-      Jobs->>Meta: extract_comments
-    end
-    Jobs->>Jobs: total_engagement
-    Jobs->>Jobs: impressions and reach per justification
-    Jobs->>Jobs: Assess profile, recent content, engagement, and audience feedback
-    Jobs->>Jobs: Create PDF findings and growth recommendations, plus supporting XLSX
-    Jobs->>Store: Save per-platform PDF and XLSX
-  end
-  Jobs->>API: Mark line items; Order ready only when all platforms finished (ok or fail)
-  API->>Mail: Send one email with successful PDF and XLSX pairs and note any failed audits
+flowchart TD
+  A[Website pre-pay URL check] --> B{Public and reachable?}
+  B -->|no| B1[Block continue]
+  B -->|yes| C[Create Midtrans Snap session]
+  C --> D[Webhook payment paid]
+  D --> E[Persist Order paid]
+  E --> F[Send receipt email]
+  E --> G[Enqueue AuditJob per platform]
+  G --> H[socfeed profile_posts limit 20]
+  H --> I[For each post: socmeta extract and comments]
+  I --> J[Derived metrics]
+  J --> K[Assess and build PDF plus XLSX]
+  K --> L[Save files to local disk]
+  L --> M{All platforms finished?}
+  M -->|no| H
+  M -->|yes| N[Send report-ready email with attachments]
 ```
 
 ---

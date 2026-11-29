@@ -7,100 +7,47 @@ Guest checkout Phase 1: no `User` / account tables required. Guest identity is *
 
 ---
 
-## 1. Entity-relationship diagram
+## 1. Entity map (flowchart — GitHub-friendly)
+
+```mermaid
+flowchart TD
+  SKU[PLATFORM_SKU] -->|priced as| ITEM[ORDER_ITEM]
+  ORD[ORDER] -->|contains| ITEM
+  ORD -->|paid via| PAY[PAYMENT]
+  ORD -->|notifies| MAIL[EMAIL_EVENT]
+  ITEM -->|runs| JOB[AUDIT_JOB]
+  JOB -->|produces| ART[ARTIFACT]
+  JOB -->|may persist| SNAP[SCRAPE_SNAPSHOT]
+```
+
+## 1b. Entity details (reference table)
+
+| Entity | Key fields |
+|--------|------------|
+| **PLATFORM_SKU** | id (youtube/tiktok/…), name, price_idr, active |
+| **ORDER** | id, guest_email, status, currency, total_idr, midtrans_order_id, created_at, paid_at |
+| **ORDER_ITEM** | id, order_id, platform_sku_id, profile_url, profile_check_status, status, fail_reason |
+| **PAYMENT** | id, order_id, provider, provider_txn_id, method, status, amount_idr, raw_webhook |
+| **AUDIT_JOB** | id, order_item_id, status, attempt, started_at, finished_at, error_summary, metrics_meta |
+| **ARTIFACT** | id, audit_job_id, kind pdf\|xlsx, storage_backend, storage_key, content_type, bytes |
+| **SCRAPE_SNAPSHOT** | id, audit_job_id, kind, storage_key, payload |
+| **EMAIL_EVENT** | id, order_id, kind receipt\|report_ready, to_email, provider_message_id, status, sent_at |
+
+<details>
+<summary>Optional Mermaid erDiagram (may not render on all GitHub Mermaid builds)</summary>
 
 ```mermaid
 erDiagram
-  PLATFORM_SKU ||--o{ ORDER_ITEM : "priced as"
+  PLATFORM_SKU ||--o{ ORDER_ITEM : prices
   ORDER ||--|{ ORDER_ITEM : contains
-  ORDER ||--o| PAYMENT : "paid via"
-  ORDER ||--o{ EMAIL_EVENT : "notifies"
-  ORDER_ITEM ||--o| AUDIT_JOB : "runs"
-  AUDIT_JOB ||--o{ ARTIFACT : "produces"
-  AUDIT_JOB ||--o{ SCRAPE_SNAPSHOT : "may persist"
-
-  PLATFORM_SKU {
-    string id PK "youtube|tiktok|threads|x|facebook|instagram"
-    string name
-    int price_idr "same list price Phase 1"
-    boolean active
-  }
-
-  ORDER {
-    uuid id PK
-    string guest_email
-    string status "pending_payment|paid|processing|ready|partial_failed|failed"
-    string currency "IDR"
-    int total_idr
-    string midtrans_order_id UK
-    timestamptz created_at
-    timestamptz paid_at
-  }
-
-  ORDER_ITEM {
-    uuid id PK
-    uuid order_id FK
-    string platform_sku_id FK
-    string profile_url
-    string profile_check_status "ok|private|unreachable"
-    int profile_post_count_hint "nullable soft signal"
-    string status "pending|queued|running|succeeded|failed"
-    string fail_reason "nullable"
-  }
-
-  PAYMENT {
-    uuid id PK
-    uuid order_id FK
-    string provider "midtrans"
-    string provider_txn_id
-    string method "qris|card|ewallet|bank|other"
-    string status "pending|settlement|deny|expire|cancel"
-    int amount_idr
-    jsonb raw_webhook "nullable audit"
-    timestamptz updated_at
-  }
-
-  AUDIT_JOB {
-    uuid id PK
-    uuid order_item_id FK
-    string status "queued|running|succeeded|failed"
-    int attempt
-    timestamptz started_at
-    timestamptz finished_at
-    string error_summary "nullable"
-    jsonb metrics_meta "methods versions"
-  }
-
-  ARTIFACT {
-    uuid id PK
-    uuid audit_job_id FK
-    string kind "pdf|xlsx"
-    string storage_backend "local|r2"
-    string storage_key
-    string content_type
-    bigint bytes
-    timestamptz created_at
-  }
-
-  SCRAPE_SNAPSHOT {
-    uuid id PK
-    uuid audit_job_id FK
-    string kind "profile|posts|comments|raw"
-    string storage_key "optional raw JSON"
-    jsonb payload "or null if file-only"
-    timestamptz created_at
-  }
-
-  EMAIL_EVENT {
-    uuid id PK
-    uuid order_id FK
-    string kind "receipt|report_ready"
-    string to_email
-    string provider_message_id "nullable"
-    string status "queued|sent|failed"
-    timestamptz sent_at
-  }
+  ORDER ||--o| PAYMENT : pays
+  ORDER ||--o{ EMAIL_EVENT : notifies
+  ORDER_ITEM ||--o| AUDIT_JOB : runs
+  AUDIT_JOB ||--o{ ARTIFACT : produces
+  AUDIT_JOB ||--o{ SCRAPE_SNAPSHOT : snapshots
 ```
+
+</details>
 
 ---
 

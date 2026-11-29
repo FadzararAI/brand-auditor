@@ -27,28 +27,22 @@ Phase 2 (stubs only in IA): Login, Register, Orders/account; optional flip to ma
 
 ---
 
-## 2. Sequence — customer
+## 2. Customer flow
 
 ```mermaid
-sequenceDiagram
-  actor Guest
-  participant Web as Website
-  participant Pay as PaymentProvider
-  participant API as BrandAuditorAPI
-  participant Mail as Email
-
-  Guest->>Web: View Landing and Packages
-  Guest->>Web: Add platforms to Cart
-  Guest->>Web: Checkout with email + profile URLs
-  Web->>API: Pre-pay public URL check
-  Web->>Pay: Midtrans Snap
-  Pay-->>Guest: Complete payment
-  Pay-->>Web: Payment confirmed
-  Web->>API: Create paid Order with links
-  API->>Mail: Order receipt email
-  Web-->>Guest: Confirm payment and email delivery
-  API-->>Guest: Audit runs in background (all platforms)
-  API->>Mail: Report-ready email with PDFs and supporting Excel workbooks
+flowchart TD
+  A[Guest views Landing and Packages] --> B[Add platforms to Cart]
+  B --> C[Checkout email plus profile URLs]
+  C --> D[API pre-pay public URL check]
+  D -->|fail| D1[Fix URLs]
+  D1 --> C
+  D -->|ok| E[Midtrans Snap payment]
+  E -->|fail| E1[Stay on payment retry]
+  E -->|paid| F[API create paid Order with links]
+  F --> G[Resend receipt email]
+  F --> H[Success screen wait for email]
+  F --> I[Audits run in background]
+  I --> J[Resend report-ready PDF and XLSX]
 ```
 
 ---

@@ -2,7 +2,7 @@
 
 **Stack:** [ADR 0001](../adr/0001-phase1-backend-stack.md)  
 **Data model:** [ERD.md](./ERD.md)  
-**Sequences:** [SEQUENCE.md](./SEQUENCE.md)
+**Flows:** [SEQUENCE.md](./SEQUENCE.md) (flowcharts for GitHub)
 
 ---
 
@@ -12,7 +12,7 @@ Who talks to SnapBrand and what they exchange.
 
 ```mermaid
 flowchart LR
-  Guest([Guest / UMKM])
+  Guest([Guest])
   Web[SnapBrand Website]
   API[SnapBrand API]
   Midtrans[Midtrans Snap]
@@ -20,13 +20,13 @@ flowchart LR
   Resend[Resend]
   Inbox([Guest inbox])
 
-  Guest -->|Browse, cart, checkout| Web
+  Guest -->|Browse cart checkout| Web
   Web -->|REST| API
   Guest -->|Pay in Snap UI| Midtrans
   Midtrans -->|Webhooks| API
-  API -->|Receipt + report emails| Resend
+  API -->|Receipt and report emails| Resend
   Resend --> Inbox
-  API -.->|Worker uses socfeed/socmeta| Platforms
+  API -.->|Worker scrapes via libs| Platforms
 ```
 
 ---
@@ -40,33 +40,33 @@ flowchart TB
   subgraph Internet
     Guest([Guest])
     Midtrans[Midtrans]
-    Social[YouTube / TikTok / Threads / X / FB / IG]
+    Social[Social platforms]
     Resend[Resend]
   end
 
-  subgraph VPS["Single VPS"]
+  subgraph VPS[Single VPS]
     subgraph Edge
-      Proxy[Caddy / nginx<br/>TLS + reverse proxy]
-      Static[Static frontend<br/>HTML/JS]
+      Proxy[Caddy or nginx TLS]
+      Static[Static frontend]
     end
 
     subgraph App
-      API[snapbrand-api<br/>FastAPI / uvicorn :8000]
-      Worker[snapbrand-worker<br/>polls audit_jobs]
+      API[snapbrand-api FastAPI]
+      Worker[snapbrand-worker]
     end
 
-    subgraph Data["./data (local disk)"]
-      DB[(SQLite WAL<br/>snapbrand.db)]
-      Artifacts[artifacts/<br/>PDF + XLSX]
-      Scrapes[scrapes/<br/>JSON TTL 14d]
+    subgraph Data[Local data folder]
+      DB[(SQLite WAL)]
+      Artifacts[artifacts PDF XLSX]
+      Scrapes[scrapes JSON TTL 14d]
     end
 
-    Libs[socfeed + socmeta<br/>Python libs]
+    Libs[socfeed and socmeta]
   end
 
   Guest --> Proxy
   Proxy --> Static
-  Proxy -->|/api| API
+  Proxy -->|api| API
   Guest --> Midtrans
   Midtrans -->|webhook| API
   API --> DB
@@ -129,22 +129,22 @@ flowchart TB
 Browser never scrapes. Only the worker imports the libraries.
 
 ```mermaid
-flowchart LR
-  Job[AuditJob queued] --> Claim[Claim → running]
-  Claim --> Feed[socfeed.profile_posts<br/>limit 20]
+flowchart TD
+  Job[AuditJob queued] --> Claim[Claim running]
+  Claim --> Feed[socfeed profile_posts limit 20]
   Feed --> Loop[For each post URL]
-  Loop --> Ext[socmeta.extract]
-  Loop --> Cmt[socmeta.extract_comments]
+  Loop --> Ext[socmeta extract]
+  Loop --> Cmt[socmeta extract_comments]
   Ext --> Raw[Write scrape JSON]
   Cmt --> Raw
-  Raw --> Deriv[total_engagement<br/>impressions / reach]
-  Deriv --> PDF[HTML template → PDF]
-  Deriv --> XLSX[openpyxl / xlsxwriter]
-  PDF --> Disk[./data/artifacts]
+  Raw --> Deriv[Engagement impressions reach]
+  Deriv --> PDF[HTML template to PDF]
+  Deriv --> XLSX[Build XLSX workbook]
+  PDF --> Disk[data artifacts folder]
   XLSX --> Disk
   Disk --> Done[Item succeeded]
-  Done --> Gate{All items<br/>terminal?}
-  Gate -->|yes| Mail[Resend: PDF + XLSX attachments]
+  Done --> Gate{All items terminal?}
+  Gate -->|yes| Mail[Resend PDF and XLSX]
   Gate -->|no| Wait[Wait for siblings]
 ```
 
@@ -240,14 +240,13 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  Now[Phase 1<br/>SQLite + local disk<br/>DB-polled worker] --> Later[Later]
+  Now[Phase 1 SQLite local disk] --> Later[Later]
   Later --> PG[Postgres]
-  Later --> R2[R2 / S3]
-  Later --> Redis[Redis + RQ/arq]
+  Later --> R2[R2 or S3]
+  Later --> Redis[Redis queue]
   Later --> Proxy[Scrape proxy]
   Later --> Multi[Second worker host]
 ```
-
 ---
 
 ## 9. Doc map
@@ -256,6 +255,6 @@ flowchart LR
 |--------------|-----|
 | This overview | `ARCHITECTURE.md` (here) |
 | Tables / FKs | [ERD.md](./ERD.md) |
-| Time-ordered interactions | [SEQUENCE.md](./SEQUENCE.md) |
+| Time-ordered flows | [SEQUENCE.md](./SEQUENCE.md) |
 | Stack decision | [ADR 0001](../adr/0001-phase1-backend-stack.md) |
 | Product scrape contract | [REQUIREMENTS.md](../requirements/REQUIREMENTS.md) |

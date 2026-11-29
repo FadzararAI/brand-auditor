@@ -1,120 +1,123 @@
-# SnapBrand — backend sequence diagrams (Phase 1 draft)
+# SnapBrand — backend flows (Phase 1)
 
 **Status:** Aligned with [ADR 0001](../adr/0001-phase1-backend-stack.md).  
-**Related:** [ERD.md](./ERD.md) · [../flows/SYSTEM_FLOW.md](../flows/SYSTEM_FLOW.md)
+**Related:** [ERD.md](./ERD.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [../flows/SYSTEM_FLOW.md](../flows/SYSTEM_FLOW.md)
 
-Legend: **Website** = frontend; **API** = SnapBrand backend; **Worker** = async audit process that imports **socfeed** / **socmeta**.
+GitHub renders these as **flowcharts** (more reliable than `sequenceDiagram` in some Mermaid builds).
+
+Legend: **Website** = frontend · **API** = FastAPI · **Worker** = process that imports **socfeed** / **socmeta**.
 
 ---
 
 ## 1. Checkout → pay → enqueue (happy path)
 
 ```mermaid
-sequenceDiagram
-  actor Guest
-  participant Web as Website
-  participant API as SnapBrand API
-  participant Pay as Midtrans Snap
-  participant DB as SQLite
-  participant Mail as Resend
-  participant Worker as Worker (poll DB)
-
-  Guest->>Web: Checkout (email + profile URLs)
-  Web->>API: POST /checkout/validate-urls
-  API->>API: Public/reachable check (HTTP)
-  API-->>Web: ok or field errors
-
-  Guest->>Web: Continue to payment
-  Web->>API: POST /orders (draft + items + URLs)
-  API->>DB: Insert Order pending_payment + OrderItems
-  API->>Pay: Create Snap transaction
-  Pay-->>API: snap_token / redirect_url
-  API-->>Web: token
-  Web->>Pay: Open Snap UI
-  Guest->>Pay: Pay (QRIS / card / …)
-  Pay-->>API: Webhook settlement
-  API->>DB: Payment settlement; Order paid
-  API->>DB: Insert AuditJobs status=queued
-  API->>Mail: Send receipt email (Resend)
-  API->>DB: Order processing
-  Pay-->>Web: Success redirect
-  Web-->>Guest: Success → home (wait for email)
-  Worker->>DB: Claim next queued job
+flowchart TD
+  A[Guest opens Checkout] --> B[Website POST validate-urls]
+  B --> C[API public or reachable HTTP check]
+  C -->|fail| C1[Show field errors]
+  C -->|ok| D[Guest continues to payment]
+  D --> E[API create Order pending_payment plus items]
+  E --> F[API create Midtrans Snap transaction]
+  F --> G[Website opens Snap UI]
+  G --> H[Guest pays]
+  H --> I[Midtrans webhook settlement]
+  I --> J[API mark Payment settled Order paid]
+  J --> K[API insert AuditJobs queued]
+  J --> L[Resend receipt email]
+  J --> M[Order status processing]
+  I --> N[Success redirect to Website]
+  N --> O[Guest sees wait for email]
+  K --> P[Worker claims next queued job]
 ```
+
+**Actors in order:** Guest → Website → API → SQLite → Midtrans → Resend → Worker.
 
 ---
 
 ## 2. Audit job — scrape → report → artifacts
 
 ```mermaid
-sequenceDiagram
-  participant Worker as Audit worker
-  participant Feed as socfeed
-  participant Meta as socmeta
-  participant DB as SQLite
-  participant Store as Local disk ./data
-  participant Mail as Resend
-
-  Worker->>DB: Claim AuditJob (queued → running)
-  Worker->>Feed: profile_posts(url, limit=20)
-  Feed-->>Worker: profile + post URLs
-  loop each post URL
-    Worker->>Meta: extract(post_url)
-    Meta-->>Worker: metrics
-    Worker->>Meta: extract_comments(post_url)
-    Meta-->>Worker: comments
-  end
-  Worker->>Store: Write raw scrape JSON (14d TTL)
-  Worker->>Worker: Derived metrics (METRICS_JUSTIFICATION)
-  Worker->>Worker: Assess + HTML→PDF + XLSX
-  Worker->>Store: Write report.pdf + data.xlsx
-  Worker->>DB: Insert Artifacts; item succeeded|failed
-  Worker->>DB: If all items terminal → Order ready|partial_failed
-  alt all items terminal
-    Worker->>Store: Read artifact files
-    Worker->>Mail: Send report-ready (PDF+XLSX attachments)
-    Worker->>DB: EmailEvent report_ready sent
-  end
+flowchart TD
+  A[Worker claims AuditJob queued to running] --> B[socfeed profile_posts limit 20]
+  B --> C[For each post URL]
+  C --> D[socmeta extract]
+  C --> E[socmeta extract_comments]
+  D --> F[Write scrape JSON to disk 14d TTL]
+  E --> F
+  F --> G[Derived metrics METRICS_JUSTIFICATION]
+  G --> H[Assess plus HTML to PDF and XLSX]
+  H --> I[Write report.pdf and data.xlsx under data/artifacts]
+  I --> J[DB Artifacts plus item succeeded or failed]
+  J --> K{All order items terminal?}
+  K -->|no| L[Wait for sibling jobs]
+  K -->|yes| M[Set Order ready or partial_failed]
+  M --> N[Read artifact files]
+  N --> O[Resend report-ready with PDF and XLSX]
+  O --> P[EmailEvent report_ready sent]
 ```
 
 ---
 
-## 3. Failure paths (compressed)
+## 3. Failure paths
 
 ```mermaid
-sequenceDiagram
-  participant Pay as Midtrans
-  participant API as SnapBrand API
-  participant Worker as Audit worker
-  participant DB as SQLite
-  participant Mail as Resend
+flowchart TD
+  Start([Failure]) --> T{Type}
 
-  alt Payment deny / expire
-    Pay-->>API: Webhook deny|expire
-    API->>DB: Payment failed; Order stays unpaid / failed
-    Note over API: No jobs, no receipt report
-  else One platform scrape/audit fails
-    Worker->>DB: Item failed + reason
-    Worker->>DB: Continue other items
-    Note over Mail: Report email still sends; failed platforms listed in body
-  else Resend fails
-    API->>DB: EmailEvent failed
-    Note over API: Retry with backoff (implementation detail)
-  end
+  T -->|Payment deny or expire| P1[Midtrans webhook deny or expire]
+  P1 --> P2[API mark Payment failed]
+  P2 --> P3[Order stays unpaid or failed]
+  P3 --> P4[No jobs No report email]
+
+  T -->|One platform audit fails| S1[Worker marks item failed plus reason]
+  S1 --> S2[Other items continue]
+  S2 --> S3[Report email still sends]
+  S3 --> S4[Failed platforms listed in body]
+
+  T -->|Resend fails| E1[EmailEvent status failed]
+  E1 --> E2[Retry with backoff]
 ```
 
 ---
 
-## 4. How scraping works *as a website* (intent)
+## 4. How scraping works as a website
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    Web[Website collects email and URLs]
+    Snap[Opens Midtrans Snap only]
+  end
+
+  subgraph VPS
+    API[API validates URLs and webhooks]
+    Worker[Worker imports socfeed and socmeta]
+    Disk[Local data folder]
+  end
+
+  subgraph External
+    Social[Social platforms]
+    Mail[Resend]
+  end
+
+  Web --> API
+  Snap --> API
+  API --> Worker
+  Worker --> Social
+  Worker --> Disk
+  API --> Mail
+  Worker --> Mail
+```
 
 | Layer | Role |
 |-------|------|
-| Browser / Website | Never runs socfeed/socmeta. Only collects email + URLs and opens Midtrans. |
-| API | Validates URLs, creates orders, verifies Midtrans webhooks, triggers emails. |
-| Worker process | Server-side Python (or equivalent) that **imports** socfeed + socmeta, same as CLI usage today. |
-| Network | Worker egress to social platforms; needs stable IP / proxy strategy if platforms rate-limit (TBD). |
+| Browser / Website | Never runs socfeed/socmeta. Collects email + URLs and opens Midtrans. |
+| API | Validates URLs, creates orders, verifies Midtrans webhooks, sends receipt. |
+| Worker | Server-side Python that imports socfeed + socmeta. |
+| Network | Worker egress to social platforms; proxy later if blocked. |
 
-Pre-pay “public check” is a **lightweight HTTP** probe (not a full socfeed scrape), so checkout stays fast and cheap.
+Pre-pay public check is a **lightweight HTTP** probe (not a full socfeed scrape).
 
 ---
 
@@ -141,4 +144,4 @@ Pre-pay “public check” is a **lightweight HTTP** probe (not a full socfeed s
 | POST | `/api/payments/midtrans/webhook` | Settlement / deny / expire |
 | GET | `/api/health` | Liveness |
 
-No Phase-1 “download report” authenticated API — delivery is email attachment only.
+No Phase-1 download-report API — delivery is email attachment only.
