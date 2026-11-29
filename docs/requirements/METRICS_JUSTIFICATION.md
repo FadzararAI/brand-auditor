@@ -1,7 +1,7 @@
 # Metrics justification — impressions & reach
 
 **Role:** Digital Strategist → Developer  
-**Product:** brand-auditor stage-1 XLSX audit  
+**Product:** SnapBrand Phase 1 PDF brand audit and supporting XLSX
 **Version:** 2026-11-28  
 **Status:** Chosen for implementation
 
@@ -34,7 +34,7 @@ This covers YouTube, TikTok, Reels/video surfaces, and any IG media that exposes
 
 ## 3. Problem: Instagram static / image / carousel
 
-Logged-out (and often public) Instagram **image and carousel** posts typically expose likes and comments, **not** views. Stage-1 still needs impressions-like fields for rollups and for the later PDF strategy report.
+Logged-out (and often public) Instagram **image and carousel** posts typically expose likes and comments, **not** views. Phase 1 uses impressions-like fields for rollups and for the PDF performance assessment, with estimates clearly labeled.
 
 We compared industry practice and rejected “fake precision without a label.”
 
@@ -44,7 +44,7 @@ We compared industry practice and rejected “fake precision without a label.”
 
 | ID | Approach | Verdict |
 |----|----------|---------|
-| C0 | Leave blank (`unavailable`) | Rejected as sole product behavior — honest, but breaks brand rollups and PDF later |
+| C0 | Leave blank (`unavailable`) | Rejected as the sole approach because it prevents some rollups in the PDF audit. |
 | C1 | Flat `followers × 3%` | **Rejected** — folklore “~3% reach”; ignores size and format. Socialinsider-style IG reach rates vary by brand size and have been declining YoY; 3% is not a universal impressions rate |
 | C2 | Flat `followers × 15%` | **Rejected** — early one-size rule (e.g. early Roster). Overstates large accounts |
 | C3 | Tiered impressions-per-follower by **follower size** for IG/FB **Posts** | **Chosen** — same family of method used by Roster after they moved off flat 15%; matches organic decay as accounts grow |
@@ -101,7 +101,7 @@ Static image/carousel maps to **Posts**, not Reels. Reels rows in the same resea
 - Roster’s IG/FB **Posts** column **Impressions per Reach ≈ 2.53–3.12** ⇒ reach is about **32–40% of impressions**, not 75–80%.
 - 75–80% is closer to **low-frequency** surfaces (Stories-like single pass in Roster’s table: IPR ≈ 1.05–1.16) than to feed posts.
 
-So for brand-auditor: **do not ship “reach = 80% of impressions”** (or 75%) as the global rule. It understates frequency on feed content and overstates unique reach.
+So for SnapBrand: **do not ship “reach = 80% of impressions”** (or 75%) as the global rule. It understates frequency on feed content and overstates unique reach.
 
 ### Chosen reach formulas
 

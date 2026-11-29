@@ -11,8 +11,8 @@ from socmeta import extract
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="brand-auditor",
-        description="Brand auditor scaffold on socmeta / socfeed.",
+        prog="snapbrand",
+        description="SnapBrand scaffold on socmeta / socfeed.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 

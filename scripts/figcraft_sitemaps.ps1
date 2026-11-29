@@ -79,7 +79,7 @@ Hero
 
 What is a Brand Audit?
 Who it is for (UMKM / SME)
-What’s included (Profile · Posts · Comments)
+What’s included (Performance assessment, audience feedback, and growth recommendations)
 How it works (teaser)
 Featured products → Our Products
 Footer → About · Contact

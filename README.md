@@ -1,4 +1,4 @@
-# brand-auditor
+# SnapBrand
 
 Private product layer on top of the social scrapers:
 
@@ -7,17 +7,22 @@ Private product layer on top of the social scrapers:
 
 ## Intent
 
-Website for customers to buy per-platform brand audits, submit Profile URLs after guest checkout, and download an XLSX (Profile / Posts / Comments) for later strategy/PDF work.
+Website for customers to buy social media brand audits by platform, submit public profile URLs at guest checkout, and pay through Midtrans Snap. Each completed audit is delivered by email as a **PDF performance assessment with growth recommendations**, accompanied by an Excel workbook containing the supporting profile, post, and comment data.
 
 ## Stage-1 documentation & design
 
-Start here: **[docs/README.md](docs/README.md)** · visual tokens: **[DESIGN.md](DESIGN.md)**
+Start here: **[docs/README.md](docs/README.md)** · visual tokens: **[DESIGN.md](DESIGN.md)** · product notes: **[PRODUCT.md](PRODUCT.md)**
 
-- Strategist: metrics justification + requirements handoff  
-- Developer: user/system flows + sitemap  
-- FigCraft: port **7979**, [docs/ia/brand-auditor-wireframes.figcraft](docs/ia/brand-auditor-wireframes.figcraft)  
-  - page **Wireframes Complete** = greyscale IA (front page, products, cart, checkout, …)  
-  - page **UI Design** = colored mockups ([DESIGN.md](DESIGN.md))
+| Area | Path |
+|------|------|
+| Metrics justification | [docs/requirements/METRICS_JUSTIFICATION.md](docs/requirements/METRICS_JUSTIFICATION.md) |
+| Requirements handoff | [docs/requirements/REQUIREMENTS.md](docs/requirements/REQUIREMENTS.md) |
+| User / system flows | [docs/flows/](docs/flows/) |
+| Sitemap + page IA | [docs/ia/SITEMAP.md](docs/ia/SITEMAP.md) |
+| Full architecture | [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) |
+| FigCraft wireframes | [docs/ia/brand-auditor-wireframes.figcraft](docs/ia/brand-auditor-wireframes.figcraft) (port **7979**) |
+
+The FigCraft file includes **Wireframes** for the information architecture and **UI Design · Desktop & Mobile** for the designed purchase flow and sample PDF report preview.
 
 ## Setup (scaffold CLI)
 
@@ -31,4 +36,4 @@ pip install -e ../socmeta -e ../socfeed
 
 ## Status
 
-Stage-1: documentation + IA. Scrapers remain in socmeta / socfeed; this repo will own brand workflows, storage, and reporting next.
+Stage-1: documentation + IA complete. Scrapers remain in socmeta / socfeed; this repo will own brand workflows, storage, and reporting next.

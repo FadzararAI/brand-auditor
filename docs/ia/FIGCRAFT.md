@@ -1,4 +1,4 @@
-# FigCraft working rules (brand-auditor)
+# FigCraft working rules (SnapBrand)
 
 ## Do
 

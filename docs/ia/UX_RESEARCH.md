@@ -1,4 +1,4 @@
-# UI/UX research notes — brand-auditor
+# UI/UX research notes — SnapBrand
 
 Role: UI/UX Designer. Sources: Laws of UX, NN/g homepage & ecommerce listing guidance, FigCraft agent docs.
 
@@ -14,7 +14,7 @@ Role: UI/UX Designer. Sources: Laws of UX, NN/g homepage & ecommerce listing gui
 
 | Law | Application here |
 |-----|------------------|
-| **Jakob’s Law** | Familiar nav: Home, Products, About, Contact, Cart top-right. Checkout strips marketing nav (Stripe pattern). |
+| **Jakob’s Law** | Familiar nav: Home, Products, About, Contact. Cart is a floating bottom-right icon on product flows (badge for count). Checkout strips marketing nav (Stripe pattern). |
 | **Hick’s Law** | Six platform products max on listing; clear primary CTA per page (1–2 actions). |
 | **Fitts’s Law** | Large primary buttons; cart and CTAs easy to hit. |
 | **Miller / Chunking** | Homepage sections chunked: promise → what’s included → products teaser → how it works. |
@@ -26,21 +26,41 @@ Role: UI/UX Designer. Sources: Laws of UX, NN/g homepage & ecommerce listing gui
 ## NN/g homepage principles (mapped)
 
 1. State who we are and what we sell above the fold (Brand Writer headline).
-2. Show examples of the deliverable (XLSX sheets), not only abstract claims.
+2. Preview the PDF audit with an example performance finding and recommended next steps.
 3. Primary action with information scent: “Browse products”, not “Learn more”.
 4. Group About / Contact as company info — separate from shopping path.
 5. Homepage teases products; full set lives on **Our Products**.
+
+## Footer (marketing pages)
+
+Compact multi-column footer (not a Stripe-style mega directory — site is small):
+
+| Pattern | Source | Application |
+|---------|--------|-------------|
+| Utility links always in footer | [NN/g Footers 101](https://www.nngroup.com/articles/footers/) | Privacy, Terms, Contact in columns + utility row |
+| Grouped columns with clear headings | NN/g + Smashing | Product · Company · Legal |
+| Brand + short line | Notion compact footer | Left brand column, not a dump of every link |
+| Quiet legal row | Linear | © year + Privacy · Terms · Contact under a divider |
+
+Same footer on Home, About, Contact, Our Products.
 
 ## References
 
 - [Laws of UX](https://lawsofux.com/)
 - [NN/g Homepage principles](https://www.nngroup.com/articles/homepage-design-principles/)
 - [NN/g Ecommerce homepages & listing pages](https://www.nngroup.com/articles/ecommerce-homepages-listing-pages/)
+- [NN/g Web Page Footers 101](https://www.nngroup.com/articles/footers/)
+- [NN/g Don’t force registration](https://www.nngroup.com/articles/optional-registration/)
+- [NN/g Mobile checkout](https://www.nngroup.com/articles/mobile-checkout-ux/)
+- [Stripe checkout screen best practices](https://stripe.com/resources/more/checkout-screen-best-practices)
+- [Stripe payment HTML forms](https://stripe.com/resources/more/payment-html-forms)
+- [web.dev payment & address forms](https://web.dev/articles/payment-and-address-form-best-practices)
+- Notion / Linear — compact footers (vs Stripe directory density)
 - Social Audit Pro / Pulzari — audit product “what’s included” + deliverable
-- Stripe — focused checkout chrome
+- Stripe — focused checkout chrome (no marketing nav)
 
 ## Primary nav (Phase 1 marketing)
 
-`Home` · `Our Products` · `About Us` · `Contact` · `Cart`
+`Home` · `Our Products` · `About Us` · `Contact` (+ floating Cart FAB on product flows)
 
 Purchase path (after Add to cart) stays secondary to this marketing IA for now.

@@ -1,7 +1,7 @@
 # Sitemap — About Us (`/about`)
 
-**Goal:** Trust and clarity for UMKM — who we are, what a brand audit means, how it works.  
-**UX:** Group company info (NN/g); Chunking for services + steps; no sales grid overload.
+**Goal:** Trust and clarity for UMKM — who we are, what a brand audit means.  
+**UX:** Group company info (NN/g); Chunking for services; no sales grid overload. How it works lives on Home only.
 
 ```text
 About Us /about
@@ -11,11 +11,8 @@ About Us /about
 │   └── Blurb (Brand Writer — About)
 ├── What is a Brand Audit?
 ├── What is it for? (UMKM / SME)
-├── Services we provide (list)
-├── How it works (numbered 1–5)
-├── CTA → Our Products
-└── Footer
+├── Services we provide (performance assessment, audience feedback, PDF report with growth recommendations, and supporting Excel data)
+└── Footer (shared marketing footer)
 ```
 
-**Primary CTA:** See Our Products  
-**Outbound:** Contact for questions
+**Outbound:** Contact for questions · Our Products via nav

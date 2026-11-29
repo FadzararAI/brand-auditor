@@ -1,4 +1,4 @@
-# System flow — brand-auditor (Phase 1)
+# System flow — SnapBrand (Phase 1)
 
 **Role:** Developer  
 **Scrapers:** socfeed (profile + recent posts), socmeta (enrich + comments)  
@@ -10,35 +10,36 @@
 
 | Component | Responsibility |
 |-----------|----------------|
-| Website | UI: packages, cart, guest checkout, link intake, progress, download |
-| BrandAuditorAPI | Orders, line items, jobs, artifact URLs |
-| PaymentProvider | Checkout session + webhook (provider TBD) |
-| ScrapeWorker | Runs profile → posts → comments → derived metrics → XLSX |
+| Website | UI: packages, cart, checkout (email + profile URLs), payment states |
+| BrandAuditorAPI | Orders, line items, jobs, artifact URLs; pre-pay public URL check |
+| PaymentProvider | **Midtrans** (Snap: QRIS, card, e-wallet, bank) + webhook |
+| Audit worker | Collects public data, calculates metrics, assesses performance, and creates the PDF audit and supporting XLSX |
 | socfeed / socmeta | Public scrape libraries |
-| Object storage / disk | Store XLSX artifact |
-| Email | Notify guest when ready |
+| Object storage / disk | Store each report and its supporting workbook |
+| Email | Send a receipt after payment, then one email with the PDF and supporting XLSX for each successful platform |
 
 ---
 
-## 2. Sequence — order to XLSX
+## 2. Sequence — order to audit report
 
 ```mermaid
 sequenceDiagram
   participant Web as Website
   participant Pay as PaymentProvider
   participant API as BrandAuditorAPI
-  participant Jobs as ScrapeWorker
+  participant Jobs as Audit worker
   participant Feed as socfeed
   participant Meta as socmeta
   participant Store as ArtifactStore
   participant Mail as Email
 
-  Web->>Pay: Create checkout session
+  Web->>API: Pre-pay check Profile URLs (public / reachable)
+  API-->>Web: OK or block (private/unreachable)
+  Web->>Pay: Create Midtrans Snap session
   Pay-->>API: Webhook payment paid
-  API->>API: Persist Order status paid
-  Web->>API: Submit Profile URLs
-  API->>API: Validate URLs match line platforms
-  API->>Jobs: Enqueue AuditJob
+  API->>API: Persist Order status paid (URLs already on order)
+  API->>Mail: Send order receipt email
+  API->>Jobs: Enqueue AuditJob per platform line item
   loop each platform
     Jobs->>Feed: profile_posts limit 20
     Feed-->>Jobs: Profile plus post URLs
@@ -48,12 +49,12 @@ sequenceDiagram
     end
     Jobs->>Jobs: total_engagement
     Jobs->>Jobs: impressions and reach per justification
+    Jobs->>Jobs: Assess profile, recent content, engagement, and audience feedback
+    Jobs->>Jobs: Create PDF findings and growth recommendations, plus supporting XLSX
+    Jobs->>Store: Save per-platform PDF and XLSX
   end
-  Jobs->>Jobs: Build XLSX Profile Posts Comments
-  Jobs->>Store: Save artifact
-  Jobs->>API: Mark Order ready
-  API->>Mail: Send download link
-  Web->>Store: Guest downloads XLSX
+  Jobs->>API: Mark line items; Order ready only when all platforms finished (ok or fail)
+  API->>Mail: Send one email with successful PDF and XLSX pairs and note any failed audits
 ```
 
 ---
@@ -66,8 +67,9 @@ sequenceDiagram
    - For each post URL: `socmeta.extract` (+ optional enrich already in extract)  
    - `socmeta.extract_comments` (limit TBD; capture date, username, text, post URL)  
 3. Apply derived metrics from REQUIREMENTS §4.  
-4. Write workbook: `Profile`, `Posts`, `Comments`.  
-5. Persist path/URL; set order `ready`; email guest.
+4. Assess performance and tie each growth recommendation to a finding from the collected evidence.
+5. Generate the PDF audit and a supporting workbook with `Profile`, `Posts`, and `Comments` for each successful platform.
+6. Persist both files. When all platforms finish, attach the completed PDFs and workbooks to one report-ready email.
 
 ---
 
@@ -76,8 +78,8 @@ sequenceDiagram
 | Failure | System behavior |
 |---------|-----------------|
 | Payment webhook missing | No job; checkout retry |
-| One platform scrape fails | Other platforms continue; row `scrape_status=fail` + error |
-| Comments empty | Posts still written; Comments sheet may be empty for that post |
+| One platform audit fails | Continue with the other platforms. Explain the unsuccessful audit in the report-ready email. |
+| Comments empty | Assess the available profile and post data. Record the gap in the PDF. The workbook can have an empty Comments sheet. |
 | No views + no followers | `impressions_method=unavailable` per justification |
 
 Bulk scrapes must not abort the whole Order on a single post failure.

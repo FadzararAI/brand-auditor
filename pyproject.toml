@@ -3,9 +3,9 @@ requires = ["hatchling>=1.18"]
 build-backend = "hatchling.build"
 
 [project]
-name = "brand-auditor"
+name = "snapbrand"
 version = "0.0.1"
-description = "Brand auditor built on socmeta and socfeed."
+description = "SnapBrand — social brand audits built on socmeta and socfeed."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "FadzararAI" }]
@@ -20,6 +20,7 @@ search = [
 ]
 
 [project.scripts]
+snapbrand = "brand_auditor.cli:main"
 brand-auditor = "brand_auditor.cli:main"
 
 [tool.hatch.metadata]

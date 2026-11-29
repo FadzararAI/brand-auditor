@@ -1,4 +1,4 @@
-﻿# Real website PAGE wireframes on Wireframes page (id 1). Not sitemaps.
+# Real website PAGE wireframes on Wireframes page (id 1). Not sitemaps.
 $ErrorActionPreference = 'Stop'
 $path = 'C:\Users\fadza\OneDrive\Dokumen\Projects\brand-auditor\docs\ia\brand-auditor-wireframes.figcraft'
 
@@ -46,30 +46,32 @@ $cardComp = 29
 $navComp = 40
 $imageComp = 12
 
+$pageW = 1440
+
 function PageFrame($as, $name, $x, $y, $h = 1400) {
   @{
     command = 'node.create'; as = $as
     params = @{
       type = 'frame'; name = $name; parent = $page
       props = @{
-        x = $x; y = $y; width = 1280; height = $h
+        x = $x; y = $y; width = $pageW; height = $h
         layout = 'vertical'; gap = 0; padding = 0
         fill = $paper; stroke = $line; strokeWeight = 1; clip = $true
-        sizingH = 'fixed'; sizingV = 'fixed'
+        sizingH = 'fixed'; sizingV = 'hug'
       }
     }
   }
 }
 
-function Section($as, $parent, $name, $gap = 16) {
+function Section($as, $parent, $name, $gap = 24) {
   @{
     command = 'node.create'; as = $as
     params = @{
       type = 'frame'; name = $name
       parent = @{ '$ref' = $parent }
       props = @{
-        layout = 'vertical'; gap = $gap; padding = @(40, 48, 40, 48)
-        width = 1280; sizingH = 'fixed'; sizingV = 'hug'
+        layout = 'vertical'; gap = $gap; padding = @(48, 64, 48, 64)
+        width = $pageW; sizingH = 'fixed'; sizingV = 'hug'
         fill = $paper
       }
     }
@@ -83,8 +85,8 @@ function SoftSection($as, $parent, $name) {
       type = 'frame'; name = $name
       parent = @{ '$ref' = $parent }
       props = @{
-        layout = 'vertical'; gap = 16; padding = @(40, 48, 40, 48)
-        width = 1280; sizingH = 'fixed'; sizingV = 'hug'
+        layout = 'vertical'; gap = 24; padding = @(48, 64, 48, 64)
+        width = $pageW; sizingH = 'fixed'; sizingV = 'hug'
         fill = $fill
       }
     }
@@ -131,21 +133,125 @@ function Inst($as, $parent, $component, $name) {
   }
 }
 
+# Compact multi-column footer (NN/g utility + sitemap; Notion/Linear density — not Stripe mega)
+function Footer($as, $parent) {
+  $cmds = @()
+  $cmds += @{
+    command = 'node.create'; as = $as
+    params = @{
+      type = 'frame'; name = 'Footer'
+      parent = @{ '$ref' = $parent }
+      props = @{
+        layout = 'vertical'; gap = 28; padding = @(24, 64, 32, 64)
+        width = $pageW; sizingH = 'fixed'; sizingV = 'hug'
+        fill = $paper
+        stroke = $line; strokeWeight = 1; strokeAlign = 'inside'
+      }
+    }
+  }
+  $cols = "${as}_cols"
+  $cmds += @{
+    command = 'node.create'; as = $cols
+    params = @{
+      type = 'frame'; name = 'Columns'
+      parent = @{ '$ref' = $as }
+      props = @{
+        layout = 'horizontal'; gap = 48; crossAlign = 'min'
+        sizingH = 'fill'; sizingV = 'hug'
+      }
+    }
+  }
+  $brand = "${as}_brand"
+  $cmds += @{
+    command = 'node.create'; as = $brand
+    params = @{
+      type = 'frame'; name = 'Brand'
+      parent = @{ '$ref' = $cols }
+      props = @{
+        layout = 'vertical'; gap = 16
+        width = 360; sizingH = 'fixed'; sizingV = 'hug'
+      }
+    }
+  }
+  $cmds += @{
+    command = 'node.create'; as = "${brand}_logo"
+    params = @{
+      type = 'rectangle'; name = 'Logo'
+      parent = @{ '$ref' = $brand }
+      props = @{ width = 48; height = 48; fill = $ink; cornerRadius = 8 }
+    }
+  }
+  $cmds += (Txt "${brand}_n" $brand 'SnapBrand' 20 $ink 'SemiBold')
+  $cmds += (Txt "${brand}_t" $brand 'See your brand on social, clearly. Brand audits for UMKM and SMEs.' 15 $mid 'Regular')
+  $ci = 0
+  foreach ($col in @(
+    @{ name = 'PRODUCT'; links = @('Our Products', 'How it works') },
+    @{ name = 'COMPANY'; links = @('About Us', 'Contact') },
+    @{ name = 'LEGAL'; links = @('Privacy', 'Terms', 'FAQ') }
+  )) {
+    $cid = "${as}_c$ci"
+    $cmds += @{
+      command = 'node.create'; as = $cid
+      params = @{
+        type = 'frame'; name = $col.name
+        parent = @{ '$ref' = $cols }
+        props = @{
+          layout = 'vertical'; gap = 14
+          sizingH = 'fill'; sizingV = 'hug'
+        }
+      }
+    }
+    $cmds += (Txt "${cid}_h" $cid $col.name 13 $mid 'SemiBold')
+    $li = 0
+    foreach ($link in $col.links) {
+      $cmds += (Txt "${cid}_l$li" $cid $link 16 $ink 'Regular')
+      $li++
+    }
+    $ci++
+  }
+  $cmds += @{
+    command = 'node.create'; as = "${as}_div"
+    params = @{
+      type = 'rectangle'; name = 'Divider'
+      parent = @{ '$ref' = $as }
+      props = @{
+        height = 1; sizingH = 'fill'; sizingV = 'fixed'
+        fill = $line
+      }
+    }
+  }
+  $util = "${as}_util"
+  $cmds += @{
+    command = 'node.create'; as = $util
+    params = @{
+      type = 'frame'; name = 'Utility'
+      parent = @{ '$ref' = $as }
+      props = @{
+        layout = 'horizontal'; gap = 24; crossAlign = 'center'; mainAlign = 'space-between'
+        sizingH = 'fill'; sizingV = 'hug'
+      }
+    }
+  }
+  $cmds += (Txt "${util}_c" $util '(c) 2026 SnapBrand' 14 $mid 'Regular')
+  $cmds += (Txt "${util}_l" $util 'Privacy   ·   Terms   ·   Contact' 14 $mid 'Regular')
+  return $cmds
+}
+
 $c = @()
 
 # ========== HOME ==========
-$c += (PageFrame 'home' 'Desktop · Home page' 0 1100 1600)
+$c += (PageFrame 'home' 'Desktop · Home page' 0 1000 1600)
 $c += (Inst 'home_nav' 'home' $navComp 'Nav')
 $c += (SoftSection 'home_hero' 'home' 'Hero')
 $c += (Txt 'home_h1' 'home_hero' 'See your brand on social, clearly.' 40 $ink 'SemiBold')
-$c += (Txt 'home_sub' 'home_hero' 'Pay as a guest, paste your profile URL, get an XLSX of profile, posts, and comments.' 16 $mid 'Regular')
+$c += (Txt 'home_sub' 'home_hero' 'Choose a platform and share your public profile. Get a PDF brand audit with growth recommendations and supporting Excel data by email.' 16 $mid 'Regular')
 $c += (Row 'home_ctas' 'home_hero' 'CTAs' 12)
-$c += (Inst 'home_cta1' 'home_ctas' $btnPrimary 'Browse products')
-$c += (Inst 'home_cta2' 'home_ctas' $btnSecondary 'How it works')
+$c += (Inst 'home_cta1' 'home_ctas' $btnPrimary 'Check Our Products')
+$c += (Inst 'home_cta2' 'home_ctas' $btnSecondary 'About Us')
 
 $c += (Section 'home_what' 'home' 'What is a Brand Audit')
 $c += (Txt 'home_what_h' 'home_what' 'What is a Brand Audit?' 24 $ink 'SemiBold')
-$c += (Txt 'home_what_p' 'home_what' 'A structured review of your public social profiles and recent content. Profile, posts, and comments in one spreadsheet — not a score or ranking.' 15 $mid 'Regular')
+$c += (Txt 'home_what_p' 'home_what' 'A review of how your brand is doing on social media, with suggestions for what to improve next.' 15 $mid 'Regular')
 
 $c += (SoftSection 'home_for' 'home' 'For UMKM')
 $c += (Txt 'home_for_h' 'home_for' 'Built for UMKM and SMEs' 24 $ink 'SemiBold')
@@ -155,9 +261,9 @@ $c += (Section 'home_incl' 'home' 'Included')
 $c += (Txt 'home_incl_h' 'home_incl' 'What you get' 24 $ink 'SemiBold')
 $c += (Row 'home_incl_row' 'home_incl' 'Cards' 16)
 foreach ($item in @(
-  @{ a = 'Profile'; b = 'Username, followers, public profile fields' },
-  @{ a = 'Posts' ; b = 'Recent posts with engagement metrics' },
-  @{ a = 'Comments'; b = 'Public comments linked to each post' }
+  @{ a = 'Performance assessment'; b = 'See which posts draw engagement and what could improve.' },
+  @{ a = 'Growth recommendations'; b = 'Practical next steps based on findings from the audit.' },
+  @{ a = 'Audience feedback'; b = 'Understand how people respond to your brand.' }
 )) {
   $id = "hi_$($item.a)"
   $c += @{
@@ -166,69 +272,62 @@ foreach ($item in @(
       type = 'frame'; name = $item.a
       parent = @{ '$ref' = 'home_incl_row' }
       props = @{
-        layout = 'vertical'; gap = 10; padding = 20
-        width = 360; height = 140; sizingH = 'fixed'; sizingV = 'fixed'
+        layout = 'vertical'; gap = 14; padding = 28
+        width = 400; height = 180; sizingH = 'fixed'; sizingV = 'fixed'
         fill = $paper; stroke = $line; strokeWeight = 1; cornerRadius = 8
       }
     }
   }
-  $c += (Txt "${id}_t" $id $item.a 18 $ink 'SemiBold')
-  $c += (Txt "${id}_p" $id $item.b 14 $mid 'Regular')
+  $c += (Txt "${id}_t" $id $item.a 20 $ink 'SemiBold')
+  $c += (Txt "${id}_p" $id $item.b 15 $mid 'Regular')
 }
 
 $c += (SoftSection 'home_how' 'home' 'How it works')
 $c += (Txt 'home_how_h' 'home_how' 'How it works' 24 $ink 'SemiBold')
-$steps = @(
-  '1. Choose a platform and pay as a guest.',
-  '2. Paste the public profile URL.',
-  '3. We audit publicly visible data.',
-  '4. Download the XLSX (also emailed).',
-  '5. Use the sheets for review or planning.'
+$flowSteps = @(
+  @{ t = 'Choose a platform'; d = 'One or several' },
+  @{ t = 'Paste profile URL'; d = 'Public link only' },
+  @{ t = 'We audit'; d = 'Assess how you are doing' },
+  @{ t = 'Get your report'; d = 'PDF and Excel by email' },
+  @{ t = 'Review and plan'; d = 'Use it with your team' }
 )
-$si = 0
-foreach ($s in $steps) {
-  $c += (Txt "home_how_$si" 'home_how' $s 15 $ink 'Regular')
-  $si++
-}
-
-$c += (Section 'home_prod' 'home' 'Products teaser')
-$c += (Txt 'home_prod_h' 'home_prod' 'Our Products' 24 $ink 'SemiBold')
-$c += (Txt 'home_prod_p' 'home_prod' 'One audit per platform. Same XLSX format every time.' 15 $mid 'Regular')
-$c += (Row 'home_prod_row' 'home_prod' 'Product cards' 12)
-foreach ($p in @('Instagram', 'TikTok', 'YouTube')) {
-  $id = "hp_$p"
+$c += (Row 'home_flow' 'home_how' 'Flow' 16)
+$fi = 0
+foreach ($s in $flowSteps) {
+  $id = "hf_$fi"
   $c += @{
     command = 'node.create'; as = $id
     params = @{
-      type = 'frame'; name = $p
-      parent = @{ '$ref' = 'home_prod_row' }
+      type = 'frame'; name = $s.t
+      parent = @{ '$ref' = 'home_flow' }
       props = @{
-        layout = 'vertical'; gap = 10; padding = 16
-        width = 280; sizingH = 'fixed'; sizingV = 'hug'
+        layout = 'vertical'; gap = 12; padding = 20
+        width = 220; height = 140; sizingH = 'fixed'; sizingV = 'fixed'
         fill = $paper; stroke = $line; strokeWeight = 1; cornerRadius = 8
+        mainAlign = 'center'; crossAlign = 'center'
       }
     }
   }
-  $c += (Inst "${id}_img" $id $imageComp 'Thumb')
-  $c += (Txt "${id}_n" $id "$p audit" 16 $ink 'SemiBold')
-  $c += (Txt "${id}_pr" $id 'Rp xxx.xxx' 14 $mid 'Regular')
-  $c += (Inst "${id}_btn" $id $btnPrimary 'Add to cart')
+  $c += (Txt "${id}_t" $id $s.t 16 $ink 'SemiBold')
+  $c += (Txt "${id}_d" $id $s.d 13 $mid 'Regular')
+  if ($fi -lt $flowSteps.Count - 1) {
+    $c += (Txt "hf_arrow_$fi" 'home_flow' '>' 28 $mid 'SemiBold')
+  }
+  $fi++
 }
-$c += (Inst 'home_prod_all' 'home_prod' $btnSecondary 'See all products')
-
-$c += (SoftSection 'home_ft' 'home' 'Footer')
-$c += (Txt 'home_ft_t' 'home_ft' 'About Us   ·   Contact   ·   Our Products' 13 $mid 'Regular')
+$c += (Inst 'home_try' 'home_how' $btnPrimary 'Try It Out Yourself!')
+$c += (Footer 'home_ft' 'home')
 
 # ========== ABOUT ==========
-$c += (PageFrame 'about' 'Desktop · About Us' 1400 1100 1300)
+$c += (PageFrame 'about' 'Desktop · About Us' 1600 1000 1400)
 $c += (Inst 'about_nav' 'about' $navComp 'Nav')
 $c += (Section 'about_intro' 'about' 'Intro')
 $c += (Txt 'about_h' 'about_intro' 'About Us' 36 $ink 'SemiBold')
-$c += (Txt 'about_p' 'about_intro' 'We build brand audits for UMKM and SMEs who need clarity, not jargon. A practical spreadsheet you can open, filter, and act on. Public data from major social platforms — honest output, plain language.' 15 $mid 'Regular')
+$c += (Txt 'about_p' 'about_intro' 'We help small businesses assess their social media performance and get practical recommendations to grow.' 15 $mid 'Regular')
 
 $c += (SoftSection 'about_def' 'about' 'Definition')
 $c += (Txt 'about_def_h' 'about_def' 'What is a Brand Audit?' 22 $ink 'SemiBold')
-$c += (Txt 'about_def_p' 'about_def' 'A structured review of public social profiles and recent content. Profile, posts, and comments in one file. A snapshot of what is visible online — not a score.' 15 $mid 'Regular')
+$c += (Txt 'about_def_p' 'about_def' 'A PDF report on your social media performance, with practical growth recommendations and supporting Excel data.' 15 $mid 'Regular')
 
 $c += (Section 'about_for' 'about' 'Audience')
 $c += (Txt 'about_for_h' 'about_for' 'What is it for?' 22 $ink 'SemiBold')
@@ -237,59 +336,62 @@ $c += (Txt 'about_for_p' 'about_for' 'UMKM and SMEs who want to see how they sho
 $c += (SoftSection 'about_svc' 'about' 'Services')
 $c += (Txt 'about_svc_h' 'about_svc' 'Services we provide' 22 $ink 'SemiBold')
 foreach ($s in @(
-  'Social profile audit on supported platforms',
-  'Recent posts export for the profile you submit',
-  'Comments export where publicly available',
-  'Delivery as XLSX (Profile, Posts, Comments)',
+  'Public profile and performance assessment',
+  'Content performance review',
+  'Audience feedback',
+  'PDF audit and growth recommendations with supporting Excel data',
   'Guest checkout — no account required to start'
 )) {
   $c += (Txt "about_svc_$($s.Substring(0,8))" 'about_svc' "•  $s" 15 $ink 'Regular')
 }
-
-$c += (Section 'about_how' 'about' 'Steps')
-$c += (Txt 'about_how_h' 'about_how' 'How it works' 22 $ink 'SemiBold')
-$si = 0
-foreach ($s in $steps) {
-  $c += (Txt "about_how_$si" 'about_how' $s 15 $ink 'Regular')
-  $si++
-}
-$c += (Inst 'about_cta' 'about_how' $btnPrimary 'See Our Products')
+$c += (Footer 'about_ft' 'about')
 
 # ========== CONTACT ==========
-$c += (PageFrame 'contact' 'Desktop · Contact' 2800 1100 1000)
+$c += (PageFrame 'contact' 'Desktop · Contact' 3200 1000 1200)
 $c += (Inst 'contact_nav' 'contact' $navComp 'Nav')
 $c += (Section 'contact_intro' 'contact' 'Intro')
 $c += (Txt 'contact_h' 'contact_intro' 'Contact' 36 $ink 'SemiBold')
 $c += (Txt 'contact_p' 'contact_intro' 'Questions about an order, a URL, or a platform? Send a message. Include your order reference if you already paid.' 15 $mid 'Regular')
 
 $c += (SoftSection 'contact_form' 'contact' 'Form')
-$c += (Txt 'contact_l1' 'contact_form' 'Name (optional)' 12 $mid 'Medium')
-$c += (Inst 'contact_i1' 'contact_form' $inputComp 'Name')
-$c += (Txt 'contact_l2' 'contact_form' 'Email' 12 $mid 'Medium')
-$c += (Inst 'contact_i2' 'contact_form' $inputComp 'Email')
-$c += (Txt 'contact_l3' 'contact_form' 'Order id (optional)' 12 $mid 'Medium')
-$c += (Inst 'contact_i3' 'contact_form' $inputComp 'Order id')
-$c += (Txt 'contact_l4' 'contact_form' 'Message' 12 $mid 'Medium')
+# Field names live on the Input Label — no duplicate text above
+foreach ($field in @('Email address', 'Confirm email address', 'Subject')) {
+  $id = 'ci_' + ($field -replace '\s','_')
+  $c += (Inst $id 'contact_form' $inputComp $field)
+}
 $c += @{
-  command = 'node.create'; as = 'contact_msg'
+  command = 'node.create'; as = 'contact_comments'
   params = @{
-    type = 'frame'; name = 'Message'
+    type = 'frame'; name = 'Comments'
     parent = @{ '$ref' = 'contact_form' }
     props = @{
-      width = 560; height = 140; fill = $paper; stroke = $line; strokeWeight = 1
-      cornerRadius = 6; padding = 12; layout = 'vertical'
+      layout = 'vertical'; gap = 8
+      width = 560; sizingH = 'fixed'; sizingV = 'hug'
     }
   }
 }
-$c += (Txt 'contact_msg_ph' 'contact_msg' 'Describe your question…' 14 $mid 'Regular')
+$c += (Txt 'contact_comments_label' 'contact_comments' 'Comments' 14 $ink 'Medium')
+$c += @{
+  command = 'node.create'; as = 'contact_comments_field'
+  params = @{
+    type = 'frame'; name = 'Field'
+    parent = @{ '$ref' = 'contact_comments' }
+    props = @{
+      layout = 'vertical'; padding = 12
+      width = 560; height = 140; sizingH = 'fixed'; sizingV = 'fixed'
+      fill = $paper; stroke = $line; strokeWeight = 1; cornerRadius = 6
+    }
+  }
+}
 $c += (Inst 'contact_send' 'contact_form' $btnPrimary 'Send message')
+$c += (Footer 'contact_ft' 'contact')
 
 # ========== OUR PRODUCTS ==========
-$c += (PageFrame 'prod' 'Desktop · Our Products' 4200 1100 1400)
+$c += (PageFrame 'prod' 'Desktop · Our Products' 4800 1000 1600)
 $c += (Inst 'prod_nav' 'prod' $navComp 'Nav')
 $c += (Section 'prod_intro' 'prod' 'Intro')
 $c += (Txt 'prod_h' 'prod_intro' 'Our Products' 36 $ink 'SemiBold')
-$c += (Txt 'prod_p' 'prod_intro' 'One audit per platform. Same deliverable: Profile, Posts, and Comments in XLSX.' 15 $mid 'Regular')
+$c += (Txt 'prod_p' 'prod_intro' 'One audit per platform. Each includes a PDF performance report, growth recommendations, and supporting Excel data.' 15 $mid 'Regular')
 
 $c += (SoftSection 'prod_grid_wrap' 'prod' 'Listing')
 $c += (Txt 'prod_grid_h' 'prod_grid_wrap' 'Platform audits' 20 $ink 'SemiBold')
@@ -324,13 +426,14 @@ foreach ($p in $products) {
   $c += (Txt "${id}_d" $id $p.d 13 $mid 'Regular')
   $c += (Txt "${id}_pr" $id 'Rp xxx.xxx · one-time' 13 $ink 'Medium')
   $c += (Row "${id}_acts" $id 'Actions' 8)
-  $c += (Inst "${id}_add" "${id}_acts" $btnPrimary 'Add to cart')
-  $c += (Inst "${id}_det" "${id}_acts" $btnSecondary 'Details')
+  $c += (Inst "${id}_buy" "${id}_acts" $btnPrimary 'Buy')
+  $c += (Inst "${id}_cart" "${id}_acts" $btnSecondary 'Add to Cart')
   $pi++
 }
 
 $c += (Section 'prod_note' 'prod' 'Note')
-$c += (Txt 'prod_note_t' 'prod_note' 'Every audit includes Profile, Posts, and Comments sheets. Estimates for missing views are labeled in the file.' 14 $mid 'Regular')
+$c += (Txt 'prod_note_t' 'prod_note' 'Supporting Excel data is included with each PDF audit.' 14 $mid 'Regular')
+$c += (Footer 'prod_ft' 'prod')
 
 Write-Host "Commands: $($c.Count)"
 $r = Batch 'Website page wireframes' $c 50

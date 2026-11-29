@@ -1,4 +1,4 @@
-# brand-auditor design system
+# SnapBrand design system
 
 Visual world for the website (FigCraft + future frontend). Mode mix: **Persuade** on marketing surfaces, **Operate** on checkout and audit flows.
 
@@ -49,7 +49,7 @@ Scale (desktop): H1 48–56 / H2 28–32 / H3 20 / body 16 / caption 13. Trackin
 
 ## Copy voice
 
-Plain, active, specific. Buttons name the next action (“Add TikTok”, “Pay now”, “Download XLSX”). Estimates say “estimated”, never “Insights”.
+Plain, active, specific. Buttons name the next action (“Add TikTok”, “Pay now”, “Download report”). Describe the PDF assessment and its growth recommendations before mentioning the supporting Excel data. Label estimates as estimated.
 
 ## Principles
 

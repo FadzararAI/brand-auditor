@@ -1,4 +1,4 @@
-﻿# Complete GREYSCALE wireframes for brand-auditor (FigCraft :7979)
+# Complete GREYSCALE wireframes for SnapBrand (FigCraft :7979)
 # Structural layouts — not the colored UI Design page.
 # References: Social Audit Pro / Pulzari (audit product pages),
 # Stripe (focused checkout), SaaS multi-SKU cart (New Relic-style catalogue).
@@ -80,7 +80,7 @@ function SiteNav($prefix) {
       fill = $soft; stroke = $line; strokeWeight = 1
       crossAlign = 'center'; mainAlign = 'spaceBetween'
     })
-    (Txt "${nav}_logo" $nav 'brand-auditor' 16 $ink 'SemiBold')
+    (Txt "${nav}_logo" $nav 'SnapBrand' 16 $ink 'SemiBold')
     (Box "${nav}_links" $nav 'Links' @{ layout = 'horizontal'; gap = 16; crossAlign = 'center' })
     (Txt "${nav}_l0" "${nav}_links" 'Products' 13 $mid 'Regular')
     (Txt "${nav}_l1" "${nav}_links" 'How it works' 13 $mid 'Regular')
@@ -101,7 +101,7 @@ function CheckoutNav($prefix) {
       layout = 'horizontal'; gap = 16; padding = 20; width = 1280; height = 56
       fill = $soft; crossAlign = 'center'; mainAlign = 'spaceBetween'
     })
-    (Txt "${nav}_logo" $nav 'brand-auditor' 14 $ink 'SemiBold')
+    (Txt "${nav}_logo" $nav 'SnapBrand' 14 $ink 'SemiBold')
     (Txt "${nav}_steps" $nav 'Cart  >  Checkout  >  Links  >  Results' 12 $mid 'Regular')
     (Txt "${nav}_secure" $nav 'Secure checkout' 12 $mid 'Regular')
   )
@@ -117,7 +117,7 @@ function Footer($prefix) {
     (Txt "${f}_a" $f 'Privacy' 12 $mid 'Regular')
     (Txt "${f}_b" $f 'Terms' 12 $mid 'Regular')
     (Txt "${f}_c" $f 'Support' 12 $mid 'Regular')
-    (Txt "${f}_d" $f '(c) brand-auditor' 12 $mid 'Regular')
+    (Txt "${f}_d" $f '(c) SnapBrand' 12 $mid 'Regular')
   )
 }
 
@@ -152,7 +152,7 @@ $c = @()
 # ========== 00 SITEMAP ==========
 $c += (Frame 'sm' 'WF 00 Sitemap' 0 0 1440 900)
 $c += (Box 'sm_i' 'sm' 'Inner' @{ layout = 'vertical'; gap = 16; padding = 40; width = 1440 })
-$c += (Txt 'sm_h' 'sm_i' 'WIREFRAME SITEMAP — brand-auditor' 24 $ink 'SemiBold')
+$c += (Txt 'sm_h' 'sm_i' 'WIREFRAME SITEMAP — SnapBrand' 24 $ink 'SemiBold')
 $c += (Txt 'sm_ref' 'sm_i' 'Refs: Social Audit Pro / Pulzari (product), Stripe (focused checkout), SaaS multi-SKU cart' 12 $mid 'Regular')
 $c += (Txt 'sm_t' 'sm_i' @"
 MARKETING
@@ -160,12 +160,12 @@ MARKETING
   How it works · FAQ · Support
 
 PURCHASE
-  Cart → Guest checkout (email+pay) → Payment success
+  Cart → Guest checkout (email + public profile links) → Payment success
   [Empty cart state]
 
 FULFILLMENT
-  Enter brand links → Audit progress → Results (XLSX download)
-  PDF report = Phase 2 stub
+  Review public social media activity
+  Assess performance → Email PDF audit, growth recommendations, and supporting Excel data
 
 PHASE 2
   Login · Register · Account / Orders
@@ -178,9 +178,9 @@ $c += (Box 'fp_hero' 'fp' 'HERO' @{
   layout = 'vertical'; gap = 16; padding = 48; width = 1280; fill = $soft
 })
 $c += (Txt 'fp_ann' 'fp_hero' '[ annotation: hero — brand name dominant, one CTA ]' 11 $mid 'Regular')
-$c += (Txt 'fp_brand' 'fp_hero' 'brand-auditor' 40 $ink 'SemiBold')
+$c += (Txt 'fp_brand' 'fp_hero' 'SnapBrand' 40 $ink 'SemiBold')
 $c += (Txt 'fp_h1' 'fp_hero' 'Headline: Audit your brand on social before you plan the next move' 22 $ink 'Regular')
-$c += (Txt 'fp_sub' 'fp_hero' 'Supporting: Buy per platform. We collect public profile, ~20 posts, comments → XLSX.' 14 $mid 'Regular')
+$c += (Txt 'fp_sub' 'fp_hero' 'Get a PDF assessment of social media performance with growth recommendations and supporting Excel data.' 14 $mid 'Regular')
 $c += (Box 'fp_ctar' 'fp_hero' 'CTA row' @{ layout = 'horizontal'; gap = 12 })
 $c += (Btn 'fp_cta1' 'fp_ctar' '[ Browse products ]' $true)
 $c += (Btn 'fp_cta2' 'fp_ctar' '[ How it works ]' $false)
@@ -189,7 +189,7 @@ $c += (Box 'fp_incl' 'fp' 'WHATS_INCLUDED' @{
 })
 $c += (Txt 'fp_incl_h' 'fp_incl' 'Section: What you get' 18 $ink 'SemiBold')
 $c += (Box 'fp_incl_row' 'fp_incl' 'Blocks' @{ layout = 'horizontal'; gap = 16 })
-foreach ($b in @('Profile metrics', '20 posts + engagement', 'Comments export', 'XLSX download')) {
+foreach ($b in @('Performance assessment', 'Recent post analysis', 'Audience feedback', 'Growth recommendations')) {
   $id = "fp_b_$($b.Substring(0,4))"
   $c += (Box $id 'fp_incl_row' $b @{
     layout = 'vertical'; gap = 8; padding = 16; width = 280; height = 100
@@ -201,9 +201,9 @@ foreach ($b in @('Profile metrics', '20 posts + engagement', 'Comments export', 
 $c += (Box 'fp_prev' 'fp' 'REPORT_PREVIEW' @{
   layout = 'vertical'; gap = 12; padding = 40; width = 1280; fill = $soft
 })
-$c += (Txt 'fp_prev_h' 'fp_prev' 'Section: Sample deliverable (XLSX sheets)' 18 $ink 'SemiBold')
-$c += (Rect 'fp_prev_box' 'fp_prev' 'xlsx mock' 640 160 $fill)
-$c += (Txt 'fp_prev_l' 'fp_prev' '[ placeholder: Profile | Posts | Comments sheet tabs ]' 12 $mid 'Regular')
+$c += (Txt 'fp_prev_h' 'fp_prev' 'Section: Sample PDF audit' 18 $ink 'SemiBold')
+$c += (Rect 'fp_prev_box' 'fp_prev' 'PDF audit preview' 640 160 $fill)
+$c += (Txt 'fp_prev_l' 'fp_prev' '[ example performance finding and recommended steps ]' 12 $mid 'Regular')
 $c += (Box 'fp_plats' 'fp' 'PLATFORMS' @{
   layout = 'vertical'; gap = 12; padding = 40; width = 1280
 })
@@ -231,7 +231,7 @@ foreach ($p in $plats) {
   })
   $c += (Rect "${id}_ph" $id 'thumb' 348 72 $fill)
   $c += (Txt "${id}_n" $id $p 16 $ink 'SemiBold')
-  $c += (Txt "${id}_d" $id "Includes: profile · 20 posts · comments · XLSX" 12 $mid 'Regular')
+  $c += (Txt "${id}_d" $id "Includes: PDF audit, growth recommendations, and supporting Excel data" 12 $mid 'Regular')
   $c += (Txt "${id}_price" $id 'Rp xxx.xxx' 14 $ink 'Medium')
   $c += (Box "${id}_acts" $id 'acts' @{ layout = 'horizontal'; gap = 8 })
   $c += (Btn "${id}_add" "${id}_acts" '[ Add to cart ]' $true)
@@ -248,9 +248,9 @@ $c += (Box 'pd_left' 'pd_i' 'Left' @{ layout = 'vertical'; gap = 16; width = 720
 $c += (Txt 'pd_ann' 'pd_left' '[ annotation: single SKU PDP — Social Audit Pro style whats included ]' 11 $mid 'Regular')
 $c += (Txt 'pd_crumb' 'pd_left' 'Products  /  Instagram audit' 12 $mid 'Regular')
 $c += (Txt 'pd_h' 'pd_left' 'Instagram audit' 32 $ink 'SemiBold')
-$c += (Txt 'pd_desc' 'pd_left' 'Public profile scrape + recent 20 posts + comments. Views estimated when missing (labeled).' 14 $mid 'Regular')
+$c += (Txt 'pd_desc' 'pd_left' 'See how your brand is doing on this platform and get practical steps to grow.' 14 $mid 'Regular')
 $c += (Txt 'pd_list_h' 'pd_left' 'Whats included' 16 $ink 'SemiBold')
-foreach ($item in @('Profile: username, followers', 'Posts: likes, comments, shares/saves when available', 'Derived: total engagement, impressions, reach', 'Comments sheet linked to post URLs', 'Deliverable: XLSX (PDF report later)')) {
+foreach ($item in @('Performance assessment', 'Audience feedback', 'Growth recommendations', 'PDF brand audit and supporting Excel data')) {
   $c += (Txt "pd_li_$($item.Substring(0,8))" 'pd_left' "- $item" 13 $ink 'Regular')
 }
 $c += (Box 'pd_buy' 'pd_i' 'Buy box' @{
@@ -371,7 +371,7 @@ $c += (Txt 'pg_h' 'pg_i' 'Audit in progress' 26 $ink 'SemiBold')
 $c += (Box 'pg_bar_bg' 'pg_i' 'Progress track' @{ width = 640; height = 10; fill = $fill; cornerRadius = 4 })
 $c += (Box 'pg_bar' 'pg_bar_bg' 'Fill' @{ width = 280; height = 10; fill = $ink; cornerRadius = 4 })
 foreach ($st in @(
-  @{ n = 'Instagram'; s = 'Running — posts 8/20' },
+  @{ n = 'Instagram'; s = 'Review in progress' },
   @{ n = 'TikTok'; s = 'Queued' }
 )) {
   $id = "pg_$($st.n)"
@@ -382,27 +382,27 @@ foreach ($st in @(
   $c += (Txt "${id}_n" $id $st.n 14 $ink 'Medium')
   $c += (Txt "${id}_s" $id $st.s 13 $mid 'Regular')
 }
-$c += (Txt 'pg_mail' 'pg_i' 'You can close this tab. We email when the XLSX is ready.' 12 $mid 'Regular')
+$c += (Txt 'pg_mail' 'pg_i' 'We email the PDF audit and supporting Excel data when the audit is ready.' 12 $mid 'Regular')
 
 # ========== 10 RESULTS ==========
 $c += (Frame 'rs' 'WF 10 Results' 3200 2600)
 $c += (CheckoutNav 'rs')
 $c += (Box 'rs_i' 'rs' 'Inner' @{ layout = 'vertical'; gap = 16; padding = 48; width = 800 })
-$c += (Txt 'rs_ann' 'rs_i' '[ annotation: primary download; PDF secondary Phase 2 ]' 11 $mid 'Regular')
+$c += (Txt 'rs_ann' 'rs_i' '[ Future order archive. Phase 1 delivers both files by email. ]' 11 $mid 'Regular')
 $c += (Txt 'rs_h' 'rs_i' 'Audit ready' 28 $ink 'SemiBold')
 $c += (Txt 'rs_p' 'rs_i' 'Order #1042 · Instagram + TikTok' 14 $mid 'Regular')
 $c += (Box 'rs_file' 'rs_i' 'File card' @{
   layout = 'horizontal'; mainAlign = 'spaceBetween'; crossAlign = 'center'
   padding = 16; width = 640; fill = $soft; stroke = $line; strokeWeight = 1; cornerRadius = 4
 })
-$c += (Txt 'rs_fn' 'rs_file' 'brand-auditor-1042.xlsx`nSheets: Profile · Posts · Comments' 13 $ink 'Regular')
-$c += (Btn 'rs_dl' 'rs_file' '[ Download XLSX ]' $true)
-$c += (Box 'rs_pdf' 'rs_i' 'PDF stub' @{
+$c += (Txt 'rs_fn' 'rs_file' 'SnapBrand-1042.pdf · Findings and growth recommendations' 13 $ink 'Regular')
+$c += (Btn 'rs_dl' 'rs_file' '[ Download report ]' $true)
+$c += (Box 'rs_pdf' 'rs_i' 'Supporting data' @{
   layout = 'vertical'; gap = 8; padding = 16; width = 640
   fill = $fill; stroke = $line; strokeWeight = 1; cornerRadius = 4
 })
-$c += (Txt 'rs_pdfh' 'rs_pdf' 'PDF strategy report — coming later (Phase 2)' 14 $ink 'Medium')
-$c += (Txt 'rs_pdfp' 'rs_pdf' 'Interpretive recommendations on top of this data.' 12 $mid 'Regular')
+$c += (Txt 'rs_pdfh' 'rs_pdf' 'Supporting Excel workbook' 14 $ink 'Medium')
+$c += (Txt 'rs_pdfp' 'rs_pdf' 'The workbook contains supporting data for the audit.' 12 $mid 'Regular')
 $c += (Btn 'rs_again' 'rs_i' '[ Audit another brand ]' $false)
 
 # ========== 11 HOW IT WORKS ==========
@@ -412,10 +412,10 @@ $c += (Box 'hw_i' 'hw' 'Inner' @{ layout = 'vertical'; gap = 20; padding = 48; w
 $c += (Txt 'hw_h' 'hw_i' 'How it works' 28 $ink 'SemiBold')
 $steps = @(
   '1 Choose platforms and add to cart',
-  '2 Pay as guest (email for delivery)',
-  '3 Paste public profile URLs',
-  '4 We scrape profile, posts, comments',
-  '5 Download XLSX — estimates labeled'
+  '2 Share your public profile links and email',
+  '3 Pay as a guest',
+  '4 We assess your social media performance',
+  '5 Get your PDF audit and supporting Excel data by email'
 )
 foreach ($s in $steps) {
   $c += (Box "hw_$($s[0])" 'hw_i' $s @{
@@ -436,7 +436,7 @@ $c += (Txt 'fq_h' 'fq_i' 'FAQ' 28 $ink 'SemiBold')
 $faqs = @(
   @{ q = 'Q: Do I need to log into the social accounts?'; a = 'A: No. Phase 1 uses public pages only.' },
   @{ q = 'Q: Why are some impressions estimated?'; a = 'A: Static Instagram posts often hide views. Methods are labeled in the sheet.' },
-  @{ q = 'Q: What is in the XLSX?'; a = 'A: Profile, Posts, Comments — three sheets.' },
+  @{ q = 'Q: What will I receive?'; a = 'A: A PDF audit with growth recommendations and supporting Excel data.' },
   @{ q = 'Q: Can I buy multiple platforms?'; a = 'A: Yes. Add each product to cart.' }
 )
 $fi = 0

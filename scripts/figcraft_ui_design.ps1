@@ -1,4 +1,5 @@
-# Build polished brand-auditor UI frames in FigCraft (port 7979)
+# Build archived SnapBrand UI concepts in FigCraft (port 7979).
+# Phase 1 uses guest checkout with profile links before payment and report delivery by email.
 $ErrorActionPreference = 'Stop'
 
 function Send-Fig($obj) {
@@ -86,7 +87,7 @@ function Nav($parentPrefix, $active) {
       crossAlign = 'center'
       mainAlign = 'spaceBetween'
     })
-    (Txt "${nav}_brand" $nav 'brand-auditor' 20 $ink 600)
+    (Txt "${nav}_brand" $nav 'SnapBrand' 20 $ink 600)
     (Box "${nav}_links" $nav 'Links' @{ layout = 'horizontal'; gap = 20; crossAlign = 'center' })
   )
   $items = @('Packages', 'How it works', 'FAQ', 'Support')
@@ -147,9 +148,9 @@ $cmds += (Box 'land_hero' 'land' 'Hero' @{
   layout = 'vertical'; gap = 24; padding = @(96, 64, 64, 64)
   width = 1280
 })
-$cmds += (Txt 'land_brand' 'land_hero' 'brand-auditor' 56 $ink 600)
+$cmds += (Txt 'land_brand' 'land_hero' 'SnapBrand' 56 $ink 600)
 $cmds += (Txt 'land_h' 'land_hero' 'See how your brand shows up on social — before you plan the next move.' 28 $ink 400)
-$cmds += (Txt 'land_p' 'land_hero' 'Buy an audit for one platform or several. We collect public profile, posts, and comments into one XLSX.' 16 $mute 400)
+$cmds += (Txt 'land_p' 'land_hero' 'Get a PDF assessment of social media performance with growth recommendations and supporting Excel data.' 16 $mute 400)
 $cmds += (Box 'land_ctas' 'land_hero' 'CTAs' @{ layout = 'horizontal'; gap = 12 })
 $cmds += (Box 'land_pbtn' 'land_ctas' 'Primary' @{
   layout = 'horizontal'; padding = @(14, 22, 14, 22)
@@ -175,7 +176,7 @@ $cmds += (Box 'pkg_inner' 'pkg' 'Inner' @{
   layout = 'vertical'; gap = 28; padding = 48; width = 1280
 })
 $cmds += (Txt 'pkg_h' 'pkg_inner' 'Choose platforms' 36 $ink 600)
-$cmds += (Txt 'pkg_p' 'pkg_inner' 'Each package audits one public profile: ~20 posts, engagement, and comments.' 16 $mute 400)
+$cmds += (Txt 'pkg_p' 'pkg_inner' 'Each audit includes a PDF performance report, growth recommendations, and supporting Excel data.' 16 $mute 400)
 $cmds += (Box 'pkg_grid' 'pkg_inner' 'Grid' @{ layout = 'horizontal'; gap = 16 })
 $platforms = @(
   @{ n = 'YouTube'; price = 'Rp 149.000' },
@@ -238,7 +239,7 @@ $cmds += (Box 'chk_form' 'chk_inner' 'Form' @{
   layout = 'vertical'; gap = 16; width = 520
 })
 $cmds += (Txt 'chk_h' 'chk_form' 'Guest checkout' 32 $ink 600)
-$cmds += (Txt 'chk_help' 'chk_form' 'We email the XLSX to this address. Accounts come in a later release.' 14 $mute 400)
+$cmds += (Txt 'chk_help' 'chk_form' 'We email the PDF audit and supporting Excel data to this address.' 14 $mute 400)
 $cmds += (Txt 'chk_lab' 'chk_form' 'Email' 13 $mute 500)
 $cmds += (Box 'chk_input' 'chk_form' 'EmailField' @{
   layout = 'horizontal'; padding = 14; width = 480; height = 48
@@ -309,7 +310,7 @@ $cmds += (Box 'prog_inner' 'prog' 'Inner' @{
   layout = 'vertical'; gap = 20; padding = 48; width = 720
 })
 $cmds += (Txt 'prog_h' 'prog_inner' 'Collecting your audit' 32 $ink 600)
-$cmds += (Txt 'prog_p' 'prog_inner' 'Profile, recent posts, and comments. Estimates are labeled in the file.' 15 $mute 400)
+$cmds += (Txt 'prog_p' 'prog_inner' 'We are reviewing your social media performance.' 15 $mute 400)
 foreach ($st in @(
   @{ n = 'Instagram'; s = 'Running'; c = $signal },
   @{ n = 'TikTok'; s = 'Queued'; c = $mute }
@@ -336,18 +337,18 @@ $cmds += (Box 'res_inner' 'res' 'Inner' @{
   layout = 'vertical'; gap = 20; padding = 48; width = 720
 })
 $cmds += (Txt 'res_h' 'res_inner' 'Your audit is ready' 36 $ink 600)
-$cmds += (Txt 'res_p' 'res_inner' 'XLSX with Profile, Posts, and Comments. Impressions and reach follow the documented formulas.' 15 $mute 400)
+$cmds += (Txt 'res_p' 'res_inner' 'Your PDF audit explains what is working and recommends practical next steps.' 15 $mute 400)
 $cmds += (Box 'res_btn' 'res_inner' 'Download' @{
   layout = 'horizontal'; padding = @(14, 22, 14, 22)
   fill = $signal; cornerRadius = 8
 })
-$cmds += (Txt 'res_btnt' 'res_btn' 'Download XLSX' 15 $white 500)
-$cmds += (Box 'res_pdf' 'res_inner' 'PDF stub' @{
+$cmds += (Txt 'res_btnt' 'res_btn' 'Download report' 15 $white 500)
+$cmds += (Box 'res_pdf' 'res_inner' 'Supporting data' @{
   layout = 'vertical'; gap = 8; padding = 20; width = 640
   fill = $fog; cornerRadius = 12
 })
-$cmds += (Txt 'res_pdfh' 'res_pdf' 'PDF strategy report' 16 $ink 600)
-$cmds += (Txt 'res_pdfp' 'res_pdf' 'Coming later — interpretive recommendations on top of this data.' 14 $mute 400)
+$cmds += (Txt 'res_pdfh' 'res_pdf' 'Supporting Excel workbook' 16 $ink 600)
+$cmds += (Txt 'res_pdfp' 'res_pdf' 'The workbook contains supporting data for the audit.' 14 $mute 400)
 
 # --- How it works ---
 $cmds += (Frame 'how' '09 How it works' 1400 2000)
@@ -357,10 +358,10 @@ $cmds += (Box 'how_inner' 'how' 'Inner' @{
 })
 $cmds += (Txt 'how_h' 'how_inner' 'How an audit works' 36 $ink 600)
 $steps = @(
-  'Pick platforms and pay as guest.',
-  'Paste public profile URLs for those platforms.',
-  'We collect profile, ~20 posts, and comments.',
-  'Download the XLSX. Estimates are clearly labeled.'
+  'Choose the platforms you want to audit.',
+  'Share public profile links and pay as a guest.',
+  'We assess your social media performance and identify what to improve.',
+  'Get the PDF audit and supporting Excel data by email.'
 )
 $si2 = 1
 foreach ($step in $steps) {
@@ -378,7 +379,7 @@ $cmds += (Txt 'faq_h' 'faq_inner' 'FAQ' 36 $ink 600)
 $faqs = @(
   @{ q = 'Do I need to log in to Instagram or TikTok?'; a = 'No. Phase 1 uses public pages only.' },
   @{ q = 'Why are some impressions estimated?'; a = 'Static Instagram posts often hide views. We use tiered follower rates and label the method.' },
-  @{ q = 'What is in the XLSX?'; a = 'Three sheets: Profile, Posts, and Comments.' }
+  @{ q = 'What will I receive?'; a = 'A PDF audit with growth recommendations and supporting Excel data.' }
 )
 $fi = 0
 foreach ($f in $faqs) {
@@ -394,7 +395,7 @@ $cmds += (Box 'sup_inner' 'sup' 'Inner' @{
   layout = 'vertical'; gap = 16; padding = 48; width = 640
 })
 $cmds += (Txt 'sup_h' 'sup_inner' 'Support' 36 $ink 600)
-$cmds += (Txt 'sup_p' 'sup_inner' 'Order issues or a failed scrape? Email us with your order id.' 16 $mute 400)
+$cmds += (Txt 'sup_p' 'sup_inner' 'Questions about your audit? Email us with your order reference.' 16 $mute 400)
 $cmds += (Txt 'sup_lab' 'sup_inner' 'Message' 13 $mute 500)
 $cmds += (Box 'sup_area' 'sup_inner' 'Message' @{
   layout = 'vertical'; padding = 14; width = 560; height = 140
@@ -438,7 +439,7 @@ $cmds += (Box 'ord_row' 'ord_inner' 'Row' @{
   fill = $white; cornerRadius = 12; stroke = $fog; strokeWeight = 1
 })
 $cmds += (Txt 'ord_rn' 'ord_row' 'Order #1042 · IG + TikTok' 16 $ink 500)
-$cmds += (Txt 'ord_rs' 'ord_row' 'Download XLSX' 14 $signal 600)
+$cmds += (Txt 'ord_rs' 'ord_row' 'Download report' 14 $signal 600)
 
 Write-Host "Commands: $($cmds.Count)"
 $r2 = Batch 'UI Design screens' $cmds 20

@@ -1,20 +1,19 @@
 # Sitemap — Contact (`/contact`)
 
 **Goal:** Let buyers ask about orders, URLs, or platforms with low friction.  
-**UX:** Fitts (large submit); Postel (accept messy order ids); single form column.
+**UX:** Fitts (large submit); single form column; field name = input label only (no duplicate caption above).
 
 ```text
 Contact /contact
 ├── Nav
 ├── Intro (Brand Writer — Contact)
 ├── Form
-│   ├── Name (optional)
-│   ├── Email (required)
-│   ├── Order id (optional)
-│   ├── Message (required)
-│   └── Submit
-├── Alternate: email address text
-└── Footer
+│   ├── Email address
+│   ├── Confirm email address
+│   ├── Subject
+│   ├── Comments
+│   └── Send message
+└── Footer (shared marketing footer)
 ```
 
 **Primary CTA:** Send message  
